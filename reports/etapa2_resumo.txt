@@ -1,0 +1,19 @@
+Resumo por arquivo de teste (Etapa 2)
+Arquivo                 Defs   Pass  Skip  Tempo(s)  Dubles  Imports do Arrow
+-----------------------------------------------------------------------------------------------
+test_api.py                4      4     0      0.12     Sim  arrow
+test_arrow.py            225    225     0      9.62     Sim  arrow
+test_factory.py           49     48     1      0.85     Nao  arrow, arrow.parser
+test_formatter.py         26    623     0     13.54     Nao  arrow
+test_locales.py          235    235     0      4.65     Sim  arrow
+test_parser.py           125    721     1     14.60     Sim  arrow, arrow.constants, arrow.parser
+test_util.py               5      5     0      0.10     Nao  arrow
+-----------------------------------------------------------------------------------------------
+TOTAL                    669   1861     2     43.49
+
+Top 5 testes mais lentos
+   1.04s  tests.test_arrow.TestTestArrowInit.test_init_pytz_timezone
+   0.54s  tests.test_locales.TestFinnishLocale.test_format_relative_now
+   0.45s  tests.test_arrow.TestArrowDehumanize.test_mixed_granularity_day
+   0.44s  tests.test_parser.TestDateTimeParserParse.test_parse_tz_name_zzz[America/Rainy_River]
+   0.43s  tests.test_arrow.TestArrowDehumanize.test_mixed_granularity
