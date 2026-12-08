@@ -1,0 +1,3998 @@
+{
+  "total_classes": 93,
+  "core_classes_count": 9,
+  "locale_subclasses_count": 84,
+  "total_functions_and_methods": 158,
+  "classes": [
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "is_locale_subclass": false,
+      "bases": [],
+      "loc": 1822,
+      "num_methods": 68,
+      "num_attrs": 15,
+      "lcom1": 618,
+      "lcom1_P": 1448,
+      "lcom1_Q": 830,
+      "lcom4": 8,
+      "lcom_hs": 0.953,
+      "cbo_interno": 3,
+      "cbo_interno_sem_heranca": 3,
+      "cbo_externo": 13,
+      "cbo_total": 16,
+      "coupled_internal": [
+        "DateTimeFormatter",
+        "ParserError",
+        "TzinfoParser"
+      ],
+      "coupled_external": [
+        "calendar",
+        "datetime.date",
+        "datetime.datetime",
+        "datetime.time",
+        "datetime.timedelta",
+        "datetime.timezone",
+        "datetime.tzinfo",
+        "dateutil.relativedelta.relativedelta",
+        "dateutil.tz",
+        "math.trunc",
+        "re",
+        "sys",
+        "time.struct_time"
+      ],
+      "wmc_mccabe": 218,
+      "cc_max": 40,
+      "cc_avg": 3.21
+    },
+    {
+      "module": "arrow/factory.py",
+      "class": "ArrowFactory",
+      "is_locale_subclass": false,
+      "bases": [],
+      "loc": 318,
+      "num_methods": 4,
+      "num_attrs": 1,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 6,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 3,
+      "cbo_interno_sem_heranca": 3,
+      "cbo_externo": 7,
+      "cbo_total": 10,
+      "coupled_internal": [
+        "Arrow",
+        "DateTimeParser",
+        "TzinfoParser"
+      ],
+      "coupled_external": [
+        "calendar",
+        "datetime.date",
+        "datetime.datetime",
+        "datetime.timezone",
+        "datetime.tzinfo",
+        "decimal.Decimal",
+        "time.struct_time"
+      ],
+      "wmc_mccabe": 33,
+      "cc_max": 28,
+      "cc_avg": 8.25
+    },
+    {
+      "module": "arrow/formatter.py",
+      "class": "DateTimeFormatter",
+      "is_locale_subclass": false,
+      "bases": [],
+      "loc": 118,
+      "num_methods": 3,
+      "num_attrs": 2,
+      "lcom1": 1,
+      "lcom1_P": 2,
+      "lcom1_Q": 1,
+      "lcom4": 1,
+      "lcom_hs": 0.75,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 1,
+      "cbo_externo": 4,
+      "cbo_total": 5,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [
+        "datetime.datetime",
+        "datetime.timedelta",
+        "datetime.timezone",
+        "re"
+      ],
+      "wmc_mccabe": 45,
+      "cc_max": 43,
+      "cc_avg": 15.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "is_locale_subclass": false,
+      "bases": [],
+      "loc": 210,
+      "num_methods": 17,
+      "num_attrs": 11,
+      "lcom1": 130,
+      "lcom1_P": 133,
+      "lcom1_Q": 3,
+      "lcom4": 9,
+      "lcom_hs": 0.983,
+      "cbo_interno": 0,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 1,
+      "cbo_total": 1,
+      "coupled_internal": [],
+      "coupled_external": [
+        "math.trunc"
+      ],
+      "wmc_mccabe": 33,
+      "cc_max": 6,
+      "cc_avg": 1.94
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "EnglishLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 113,
+      "num_methods": 2,
+      "num_attrs": 0,
+      "lcom1": 1,
+      "lcom1_P": 1,
+      "lcom1_Q": 0,
+      "lcom4": 2,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 8,
+      "cc_max": 5,
+      "cc_avg": 4.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "ItalianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 71,
+      "num_methods": 1,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 1,
+      "cc_max": 1,
+      "cc_avg": 1.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SpanishLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 73,
+      "num_methods": 1,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 1,
+      "cc_max": 1,
+      "cc_avg": 1.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "FrenchBaseLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 59,
+      "num_methods": 1,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 2,
+      "cc_max": 2,
+      "cc_avg": 2.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "FrenchLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "FrenchBaseLocale",
+        "Locale"
+      ],
+      "loc": 18,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 2,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 2,
+      "coupled_internal": [
+        "FrenchBaseLocale",
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "FrenchCanadianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "FrenchBaseLocale",
+        "Locale"
+      ],
+      "loc": 18,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 2,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 2,
+      "coupled_internal": [
+        "FrenchBaseLocale",
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "GreekLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 67,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "JapaneseLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 67,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SwedishLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 67,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "FinnishLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 86,
+      "num_methods": 2,
+      "num_attrs": 1,
+      "lcom1": 1,
+      "lcom1_P": 1,
+      "lcom1_Q": 0,
+      "lcom4": 2,
+      "lcom_hs": 1.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 4,
+      "cc_max": 3,
+      "cc_avg": 2.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "ChineseCNLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 66,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "ChineseTWLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 58,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "HongKongLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 66,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "KoreanLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 112,
+      "num_methods": 2,
+      "num_attrs": 2,
+      "lcom1": 1,
+      "lcom1_P": 1,
+      "lcom1_Q": 0,
+      "lcom4": 2,
+      "lcom_hs": 1.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 7,
+      "cc_max": 5,
+      "cc_avg": 3.5
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "DutchLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 68,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SlavicBaseLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 16,
+      "num_methods": 1,
+      "num_attrs": 1,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 7,
+      "cc_max": 7,
+      "cc_avg": 7.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "BelarusianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "SlavicBaseLocale"
+      ],
+      "loc": 76,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "SlavicBaseLocale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "PolishLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "SlavicBaseLocale"
+      ],
+      "loc": 88,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "SlavicBaseLocale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "RussianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "SlavicBaseLocale"
+      ],
+      "loc": 88,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "SlavicBaseLocale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "AfrikaansLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 64,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "BulgarianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "SlavicBaseLocale"
+      ],
+      "loc": 76,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "SlavicBaseLocale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "UkrainianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "SlavicBaseLocale"
+      ],
+      "loc": 76,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "SlavicBaseLocale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "MacedonianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "SlavicBaseLocale"
+      ],
+      "loc": 97,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "SlavicBaseLocale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "MacedonianLatinLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "SlavicBaseLocale"
+      ],
+      "loc": 97,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "SlavicBaseLocale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "GermanBaseLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 105,
+      "num_methods": 2,
+      "num_attrs": 1,
+      "lcom1": 1,
+      "lcom1_P": 1,
+      "lcom1_Q": 0,
+      "lcom4": 2,
+      "lcom_hs": 1.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 1,
+      "cbo_total": 2,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [
+        "math.trunc"
+      ],
+      "wmc_mccabe": 3,
+      "cc_max": 2,
+      "cc_avg": 1.5
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "GermanLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "GermanBaseLocale",
+        "Locale"
+      ],
+      "loc": 2,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 2,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 2,
+      "coupled_internal": [
+        "GermanBaseLocale",
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SwissLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "GermanBaseLocale",
+        "Locale"
+      ],
+      "loc": 2,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 2,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 2,
+      "coupled_internal": [
+        "GermanBaseLocale",
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "AustrianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "GermanBaseLocale",
+        "Locale"
+      ],
+      "loc": 18,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 2,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 2,
+      "coupled_internal": [
+        "GermanBaseLocale",
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "NorwegianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 69,
+      "num_methods": 1,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 1,
+      "cc_max": 1,
+      "cc_avg": 1.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "NewNorwegianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 69,
+      "num_methods": 1,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 1,
+      "cc_max": 1,
+      "cc_avg": 1.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "PortugueseLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 67,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "BrazilianPortugueseLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "PortugueseLocale"
+      ],
+      "loc": 4,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "PortugueseLocale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "TagalogLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 71,
+      "num_methods": 1,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 1,
+      "cc_max": 1,
+      "cc_avg": 1.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "VietnameseLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 66,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "TurkishLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 69,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "AzerbaijaniLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 66,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "ArabicLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 98,
+      "num_methods": 1,
+      "num_attrs": 1,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 4,
+      "cc_max": 4,
+      "cc_avg": 4.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "LevantArabicLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "ArabicLocale"
+      ],
+      "loc": 32,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "ArabicLocale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "AlgeriaTunisiaArabicLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "ArabicLocale"
+      ],
+      "loc": 32,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "ArabicLocale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "MauritaniaArabicLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "ArabicLocale"
+      ],
+      "loc": 32,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "ArabicLocale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "MoroccoArabicLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "ArabicLocale"
+      ],
+      "loc": 32,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "ArabicLocale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "IcelandicLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 83,
+      "num_methods": 1,
+      "num_attrs": 1,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 4,
+      "cc_max": 4,
+      "cc_avg": 4.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "DanishLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 70,
+      "num_methods": 1,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 1,
+      "cc_max": 1,
+      "cc_avg": 1.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "MalayalamLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 71,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "HindiLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 66,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "CzechLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 128,
+      "num_methods": 1,
+      "num_attrs": 1,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 8,
+      "cc_max": 8,
+      "cc_avg": 8.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SlovakLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 128,
+      "num_methods": 1,
+      "num_attrs": 1,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 8,
+      "cc_max": 8,
+      "cc_avg": 8.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "FarsiLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 84,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "HebrewLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 108,
+      "num_methods": 2,
+      "num_attrs": 3,
+      "lcom1": 1,
+      "lcom1_P": 1,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 1.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 1,
+      "cbo_total": 2,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [
+        "math.trunc"
+      ],
+      "wmc_mccabe": 11,
+      "cc_max": 6,
+      "cc_avg": 5.5
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "MarathiLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 66,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "CatalanLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 74,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "BasqueLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 62,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "HungarianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 79,
+      "num_methods": 1,
+      "num_attrs": 1,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 3,
+      "cc_max": 3,
+      "cc_avg": 3.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "EsperantoLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 70,
+      "num_methods": 1,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 1,
+      "cc_max": 1,
+      "cc_avg": 1.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "ThaiLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 98,
+      "num_methods": 3,
+      "num_attrs": 3,
+      "lcom1": 1,
+      "lcom1_P": 2,
+      "lcom1_Q": 1,
+      "lcom4": 2,
+      "lcom_hs": 0.833,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 6,
+      "cc_max": 4,
+      "cc_avg": 2.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "LaotianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 105,
+      "num_methods": 3,
+      "num_attrs": 3,
+      "lcom1": 1,
+      "lcom1_P": 2,
+      "lcom1_Q": 1,
+      "lcom4": 2,
+      "lcom_hs": 0.833,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 6,
+      "cc_max": 4,
+      "cc_avg": 2.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "BengaliLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 79,
+      "num_methods": 1,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 7,
+      "cc_max": 7,
+      "cc_avg": 7.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "RomanshLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 68,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "RomanianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 65,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SlovenianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 69,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "IndonesianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 73,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "NepaliLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 67,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "EstonianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 73,
+      "num_methods": 1,
+      "num_attrs": 1,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 2,
+      "cc_max": 2,
+      "cc_avg": 2.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "LatvianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 78,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SwahiliLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 82,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "CroatianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 89,
+      "num_methods": 1,
+      "num_attrs": 1,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 3,
+      "cc_max": 3,
+      "cc_avg": 3.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "LatinLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 78,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "LithuanianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 78,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "MalayLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 78,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "MalteseLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 89,
+      "num_methods": 1,
+      "num_attrs": 1,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 3,
+      "cc_max": 3,
+      "cc_avg": 3.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SamiLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 77,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "OdiaLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 88,
+      "num_methods": 1,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 7,
+      "cc_max": 7,
+      "cc_avg": 7.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SerbianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 89,
+      "num_methods": 1,
+      "num_attrs": 1,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 3,
+      "cc_max": 3,
+      "cc_avg": 3.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "LuxembourgishLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 100,
+      "num_methods": 2,
+      "num_attrs": 1,
+      "lcom1": 1,
+      "lcom1_P": 1,
+      "lcom1_Q": 0,
+      "lcom4": 2,
+      "lcom_hs": 1.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 1,
+      "cbo_total": 2,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [
+        "math.trunc"
+      ],
+      "wmc_mccabe": 3,
+      "cc_max": 2,
+      "cc_avg": 1.5
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "ZuluLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 95,
+      "num_methods": 1,
+      "num_attrs": 1,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 3,
+      "cc_max": 3,
+      "cc_avg": 3.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "TamilLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 85,
+      "num_methods": 1,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 3,
+      "cc_max": 3,
+      "cc_avg": 3.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "AlbanianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 78,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "GeorgianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 82,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SinhalaLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 161,
+      "num_methods": 2,
+      "num_attrs": 2,
+      "lcom1": 1,
+      "lcom1_P": 1,
+      "lcom1_Q": 0,
+      "lcom4": 2,
+      "lcom_hs": 1.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 1,
+      "cbo_total": 2,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [
+        "math.trunc"
+      ],
+      "wmc_mccabe": 5,
+      "cc_max": 3,
+      "cc_avg": 2.5
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "UrduLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 78,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "KazakhLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 65,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "AmharicLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 169,
+      "num_methods": 3,
+      "num_attrs": 2,
+      "lcom1": 3,
+      "lcom1_P": 3,
+      "lcom1_Q": 0,
+      "lcom4": 3,
+      "lcom_hs": 1.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 1,
+      "cbo_total": 2,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [
+        "math.trunc"
+      ],
+      "wmc_mccabe": 6,
+      "cc_max": 3,
+      "cc_avg": 2.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "ArmenianLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 84,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "UzbekLocale",
+      "is_locale_subclass": true,
+      "bases": [
+        "Locale"
+      ],
+      "loc": 66,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "Locale"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "ParserError",
+      "is_locale_subclass": false,
+      "bases": [
+        "ValueError"
+      ],
+      "loc": 10,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 0,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 0,
+      "coupled_internal": [],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "ParserMatchError",
+      "is_locale_subclass": false,
+      "bases": [
+        "ParserError"
+      ],
+      "loc": 10,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 0,
+      "cbo_total": 1,
+      "coupled_internal": [
+        "ParserError"
+      ],
+      "coupled_external": [],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "_Parts",
+      "is_locale_subclass": false,
+      "bases": [
+        "TypedDict"
+      ],
+      "loc": 38,
+      "num_methods": 0,
+      "num_attrs": 0,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 0,
+      "lcom_hs": 0.0,
+      "cbo_interno": 0,
+      "cbo_interno_sem_heranca": 0,
+      "cbo_externo": 1,
+      "cbo_total": 1,
+      "coupled_internal": [],
+      "coupled_external": [
+        "datetime.tzinfo"
+      ],
+      "wmc_mccabe": 0,
+      "cc_max": 0,
+      "cc_avg": 0.0
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "DateTimeParser",
+      "is_locale_subclass": false,
+      "bases": [],
+      "loc": 741,
+      "num_methods": 8,
+      "num_attrs": 6,
+      "lcom1": 24,
+      "lcom1_P": 26,
+      "lcom1_Q": 2,
+      "lcom4": 1,
+      "lcom_hs": 0.952,
+      "cbo_interno": 5,
+      "cbo_interno_sem_heranca": 5,
+      "cbo_externo": 5,
+      "cbo_total": 10,
+      "coupled_internal": [
+        "Locale",
+        "ParserError",
+        "ParserMatchError",
+        "TzinfoParser",
+        "_Parts"
+      ],
+      "coupled_external": [
+        "datetime.datetime",
+        "datetime.timedelta",
+        "datetime.timezone",
+        "functools.lru_cache",
+        "re"
+      ],
+      "wmc_mccabe": 91,
+      "cc_max": 28,
+      "cc_avg": 11.38
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "TzinfoParser",
+      "is_locale_subclass": false,
+      "bases": [],
+      "loc": 53,
+      "num_methods": 1,
+      "num_attrs": 1,
+      "lcom1": 0,
+      "lcom1_P": 0,
+      "lcom1_Q": 0,
+      "lcom4": 1,
+      "lcom_hs": 0.0,
+      "cbo_interno": 1,
+      "cbo_interno_sem_heranca": 1,
+      "cbo_externo": 7,
+      "cbo_total": 8,
+      "coupled_internal": [
+        "ParserError"
+      ],
+      "coupled_external": [
+        "backports.zoneinfo.ZoneInfo",
+        "backports.zoneinfo.ZoneInfoNotFoundError",
+        "datetime.datetime",
+        "datetime.timedelta",
+        "datetime.timezone",
+        "datetime.tzinfo",
+        "re"
+      ],
+      "wmc_mccabe": 8,
+      "cc_max": 8,
+      "cc_avg": 8.0
+    }
+  ],
+  "functions_and_methods": [
+    {
+      "module": "arrow/formatter.py",
+      "class": "DateTimeFormatter",
+      "name": "_format_token",
+      "lineno": 43,
+      "loc": 98,
+      "cc_mccabe": 43,
+      "cc_estrutural": 41
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "humanize",
+      "lineno": 1133,
+      "loc": 210,
+      "cc_mccabe": 40,
+      "cc_estrutural": 38
+    },
+    {
+      "module": "arrow/factory.py",
+      "class": "ArrowFactory",
+      "name": "get",
+      "lineno": 85,
+      "loc": 213,
+      "cc_mccabe": 28,
+      "cc_estrutural": 24
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "DateTimeParser",
+      "name": "_parse_token",
+      "lineno": 591,
+      "loc": 103,
+      "cc_mccabe": 28,
+      "cc_estrutural": 27
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "DateTimeParser",
+      "name": "parse_iso",
+      "lineno": 252,
+      "loc": 120,
+      "cc_mccabe": 22,
+      "cc_estrutural": 16
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "DateTimeParser",
+      "name": "_build_datetime",
+      "lineno": 696,
+      "loc": 133,
+      "cc_mccabe": 20,
+      "cc_estrutural": 17
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "dehumanize",
+      "lineno": 1344,
+      "loc": 138,
+      "cc_mccabe": 17,
+      "cc_estrutural": 17
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "span",
+      "lineno": 504,
+      "loc": 93,
+      "cc_mccabe": 12,
+      "cc_estrutural": 12
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "range",
+      "lineno": 418,
+      "loc": 85,
+      "cc_mccabe": 9,
+      "cc_estrutural": 6
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "span_range",
+      "lineno": 643,
+      "loc": 80,
+      "cc_mccabe": 9,
+      "cc_estrutural": 9
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "DateTimeParser",
+      "name": "parse",
+      "lineno": 373,
+      "loc": 67,
+      "cc_mccabe": 9,
+      "cc_estrutural": 9
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "TzinfoParser",
+      "name": "parse",
+      "lineno": 895,
+      "loc": 43,
+      "cc_mccabe": 8,
+      "cc_estrutural": 7
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "CzechLocale",
+      "name": "_format_timeframe",
+      "lineno": 3294,
+      "loc": 26,
+      "cc_mccabe": 8,
+      "cc_estrutural": 6
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SlovakLocale",
+      "name": "_format_timeframe",
+      "lineno": 3425,
+      "loc": 25,
+      "cc_mccabe": 8,
+      "cc_estrutural": 6
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "is_between",
+      "lineno": 1485,
+      "loc": 57,
+      "cc_mccabe": 7,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "replace",
+      "lineno": 950,
+      "loc": 45,
+      "cc_mccabe": 7,
+      "cc_estrutural": 7
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__init__",
+      "lineno": 148,
+      "loc": 30,
+      "cc_mccabe": 7,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SlavicBaseLocale",
+      "name": "_format_timeframe",
+      "lineno": 1333,
+      "loc": 13,
+      "cc_mccabe": 7,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "BengaliLocale",
+      "name": "_ordinal_number",
+      "lineno": 4283,
+      "loc": 12,
+      "cc_mccabe": 7,
+      "cc_estrutural": 6
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "OdiaLocale",
+      "name": "_ordinal_number",
+      "lineno": 5465,
+      "loc": 12,
+      "cc_mccabe": 7,
+      "cc_estrutural": 6
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "interval",
+      "lineno": 725,
+      "loc": 68,
+      "cc_mccabe": 6,
+      "cc_estrutural": 6
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "shift",
+      "lineno": 996,
+      "loc": 60,
+      "cc_mccabe": 6,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "describe_multi",
+      "lineno": 148,
+      "loc": 32,
+      "cc_mccabe": 6,
+      "cc_estrutural": 6
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "_get_frames",
+      "lineno": 1850,
+      "loc": 31,
+      "cc_mccabe": 6,
+      "cc_estrutural": 5
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "HebrewLocale",
+      "name": "describe_multi",
+      "lineno": 3617,
+      "loc": 29,
+      "cc_mccabe": 6,
+      "cc_estrutural": 6
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "DateTimeParser",
+      "name": "_generate_pattern_re",
+      "lineno": 441,
+      "loc": 90,
+      "cc_mccabe": 5,
+      "cc_estrutural": 5
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "KoreanLocale",
+      "name": "_format_relative",
+      "lineno": 1241,
+      "loc": 16,
+      "cc_mccabe": 5,
+      "cc_estrutural": 5
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__getattr__",
+      "lineno": 813,
+      "loc": 14,
+      "cc_mccabe": 5,
+      "cc_estrutural": 5
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "meridian",
+      "lineno": 246,
+      "loc": 12,
+      "cc_mccabe": 5,
+      "cc_estrutural": 5
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "HebrewLocale",
+      "name": "_format_timeframe",
+      "lineno": 3604,
+      "loc": 12,
+      "cc_mccabe": 5,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "EnglishLocale",
+      "name": "_ordinal_number",
+      "lineno": 374,
+      "loc": 10,
+      "cc_mccabe": 5,
+      "cc_estrutural": 5
+    },
+    {
+      "module": "arrow/util.py",
+      "class": null,
+      "name": "validate_bounds",
+      "lineno": 110,
+      "loc": 5,
+      "cc_mccabe": 5,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "fromtimestamp",
+      "lineno": 239,
+      "loc": 35,
+      "cc_mccabe": 4,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "DateTimeParser",
+      "name": "_parse_multiformat",
+      "lineno": 830,
+      "loc": 32,
+      "cc_mccabe": 4,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "ThaiLocale",
+      "name": "_format_relative",
+      "lineno": 4090,
+      "loc": 17,
+      "cc_mccabe": 4,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "LaotianLocale",
+      "name": "_format_relative",
+      "lineno": 4197,
+      "loc": 17,
+      "cc_mccabe": 4,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "IcelandicLocale",
+      "name": "_format_timeframe",
+      "lineno": 2895,
+      "loc": 16,
+      "cc_mccabe": 4,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "_get_datetime",
+      "lineno": 1835,
+      "loc": 13,
+      "cc_mccabe": 4,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "_get_iteration_params",
+      "lineno": 1883,
+      "loc": 12,
+      "cc_mccabe": 4,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "ArabicLocale",
+      "name": "_format_timeframe",
+      "lineno": 2744,
+      "loc": 12,
+      "cc_mccabe": 4,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__sub__",
+      "lineno": 1764,
+      "loc": 11,
+      "cc_mccabe": 4,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "_get_tzinfo",
+      "lineno": 1822,
+      "loc": 11,
+      "cc_mccabe": 4,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/util.py",
+      "class": null,
+      "name": "is_timestamp",
+      "lineno": 48,
+      "loc": 11,
+      "cc_mccabe": 4,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/util.py",
+      "class": null,
+      "name": "validate_ordinal",
+      "lineno": 61,
+      "loc": 10,
+      "cc_mccabe": 4,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/util.py",
+      "class": null,
+      "name": "normalize_timestamp",
+      "lineno": 73,
+      "loc": 10,
+      "cc_mccabe": 4,
+      "cc_estrutural": 4
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "fromdatetime",
+      "lineno": 302,
+      "loc": 34,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/util.py",
+      "class": null,
+      "name": "next_weekday",
+      "lineno": 17,
+      "loc": 29,
+      "cc_mccabe": 3,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/factory.py",
+      "class": "ArrowFactory",
+      "name": "now",
+      "lineno": 311,
+      "loc": 28,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/util.py",
+      "class": null,
+      "name": "iso_to_gregorian",
+      "lineno": 86,
+      "loc": 22,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "EnglishLocale",
+      "name": "describe",
+      "lineno": 385,
+      "loc": 18,
+      "cc_mccabe": 3,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SinhalaLocale",
+      "name": "_format_timeframe",
+      "lineno": 6089,
+      "loc": 18,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "AmharicLocale",
+      "name": "_format_timeframe",
+      "lineno": 6462,
+      "loc": 18,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "ZuluLocale",
+      "name": "_format_timeframe",
+      "lineno": 5697,
+      "loc": 16,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "_format_relative",
+      "lineno": 276,
+      "loc": 12,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "FinnishLocale",
+      "name": "_format_timeframe",
+      "lineno": 934,
+      "loc": 10,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "HungarianLocale",
+      "name": "_format_timeframe",
+      "lineno": 3925,
+      "loc": 10,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "CroatianLocale",
+      "name": "_format_timeframe",
+      "lineno": 4967,
+      "loc": 10,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "MalteseLocale",
+      "name": "_format_timeframe",
+      "lineno": 5298,
+      "loc": 10,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SerbianLocale",
+      "name": "_format_timeframe",
+      "lineno": 5558,
+      "loc": 10,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "TamilLocale",
+      "name": "_ordinal_number",
+      "lineno": 5847,
+      "loc": 7,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "__init_subclass__",
+      "lineno": 119,
+      "loc": 6,
+      "cc_mccabe": 3,
+      "cc_estrutural": 3
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "to",
+      "lineno": 1057,
+      "loc": 45,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "DateTimeParser",
+      "name": "__init__",
+      "lineno": 209,
+      "loc": 40,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "strptime",
+      "lineno": 353,
+      "loc": 33,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "now",
+      "lineno": 182,
+      "loc": 29,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "utcfromtimestamp",
+      "lineno": 276,
+      "loc": 24,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "GermanBaseLocale",
+      "name": "describe",
+      "lineno": 2109,
+      "loc": 22,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SinhalaLocale",
+      "name": "describe",
+      "lineno": 6108,
+      "loc": 19,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "describe",
+      "lineno": 129,
+      "loc": 18,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "AmharicLocale",
+      "name": "describe",
+      "lineno": 6481,
+      "loc": 18,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "KoreanLocale",
+      "name": "_ordinal_number",
+      "lineno": 1223,
+      "loc": 17,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": null,
+      "name": "get_locale",
+      "lineno": 46,
+      "loc": 15,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "LuxembourgishLocale",
+      "name": "describe",
+      "lineno": 5655,
+      "loc": 15,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "month_number",
+      "lineno": 217,
+      "loc": 14,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "fromdate",
+      "lineno": 338,
+      "loc": 13,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": null,
+      "name": "get_locale_by_class_name",
+      "lineno": 63,
+      "loc": 13,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "EstonianLocale",
+      "name": "_format_timeframe",
+      "lineno": 4715,
+      "loc": 7,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__format__",
+      "lineno": 802,
+      "loc": 5,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__add__",
+      "lineno": 1747,
+      "loc": 5,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__rsub__",
+      "lineno": 1776,
+      "loc": 5,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__eq__",
+      "lineno": 1784,
+      "loc": 5,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__ne__",
+      "lineno": 1790,
+      "loc": 5,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__gt__",
+      "lineno": 1796,
+      "loc": 5,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__ge__",
+      "lineno": 1802,
+      "loc": 5,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__lt__",
+      "lineno": 1808,
+      "loc": 5,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__le__",
+      "lineno": 1814,
+      "loc": 5,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "FrenchBaseLocale",
+      "name": "_ordinal_number",
+      "lineno": 608,
+      "loc": 4,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "_name_to_ordinal",
+      "lineno": 269,
+      "loc": 2,
+      "cc_mccabe": 2,
+      "cc_estrutural": 2
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "format",
+      "lineno": 1105,
+      "loc": 27,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "fromordinal",
+      "lineno": 388,
+      "loc": 26,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "utcnow",
+      "lineno": 213,
+      "loc": 24,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "floor",
+      "lineno": 598,
+      "loc": 21,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "ceil",
+      "lineno": 620,
+      "loc": 21,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/parser.py",
+      "class": "DateTimeParser",
+      "name": "_generate_choice_re",
+      "lineno": 865,
+      "loc": 18,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "naive",
+      "lineno": 858,
+      "loc": 15,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "astimezone",
+      "lineno": 1582,
+      "loc": 15,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "tzinfo",
+      "lineno": 829,
+      "loc": 13,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "strftime",
+      "lineno": 1719,
+      "loc": 13,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "datetime",
+      "lineno": 844,
+      "loc": 12,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "timestamp",
+      "lineno": 874,
+      "loc": 12,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "int_timestamp",
+      "lineno": 888,
+      "loc": 12,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "float_timestamp",
+      "lineno": 902,
+      "loc": 12,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "timetz",
+      "lineno": 1569,
+      "loc": 12,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "utcoffset",
+      "lineno": 1598,
+      "loc": 12,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "clone",
+      "lineno": 938,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "date",
+      "lineno": 1545,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "time",
+      "lineno": 1557,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "dst",
+      "lineno": 1611,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "timetuple",
+      "lineno": 1623,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "utctimetuple",
+      "lineno": 1635,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "toordinal",
+      "lineno": 1647,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "weekday",
+      "lineno": 1659,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "isoweekday",
+      "lineno": 1671,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "isocalendar",
+      "lineno": 1683,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "isoformat",
+      "lineno": 1695,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "ctime",
+      "lineno": 1707,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "for_json",
+      "lineno": 1733,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/factory.py",
+      "class": "ArrowFactory",
+      "name": "utcnow",
+      "lineno": 299,
+      "loc": 11,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/api.py",
+      "class": null,
+      "name": "factory",
+      "lineno": 110,
+      "loc": 9,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "day_name",
+      "lineno": 181,
+      "loc": 8,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "day_abbreviation",
+      "lineno": 190,
+      "loc": 8,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "month_name",
+      "lineno": 199,
+      "loc": 8,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "month_abbreviation",
+      "lineno": 208,
+      "loc": 8,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "ambiguous",
+      "lineno": 922,
+      "loc": 7,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "year_full",
+      "lineno": 232,
+      "loc": 6,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "year_abbreviation",
+      "lineno": 239,
+      "loc": 6,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "ordinal_number",
+      "lineno": 259,
+      "loc": 6,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/formatter.py",
+      "class": "DateTimeFormatter",
+      "name": "format",
+      "lineno": 37,
+      "loc": 5,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/api.py",
+      "class": null,
+      "name": "get",
+      "lineno": 83,
+      "loc": 4,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/api.py",
+      "class": null,
+      "name": "utcnow",
+      "lineno": 92,
+      "loc": 4,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/api.py",
+      "class": null,
+      "name": "now",
+      "lineno": 101,
+      "loc": 4,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "fold",
+      "lineno": 916,
+      "loc": 4,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "imaginary",
+      "lineno": 931,
+      "loc": 4,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "ThaiLocale",
+      "name": "year_full",
+      "lineno": 4080,
+      "loc": 4,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "ThaiLocale",
+      "name": "year_abbreviation",
+      "lineno": 4085,
+      "loc": 4,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "LaotianLocale",
+      "name": "year_full",
+      "lineno": 4187,
+      "loc": 4,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "LaotianLocale",
+      "name": "year_abbreviation",
+      "lineno": 4192,
+      "loc": 4,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "_is_last_day_of_month",
+      "lineno": 1897,
+      "loc": 3,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "_format_timeframe",
+      "lineno": 272,
+      "loc": 3,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__repr__",
+      "lineno": 796,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__str__",
+      "lineno": 799,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__hash__",
+      "lineno": 808,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/arrow.py",
+      "class": "Arrow",
+      "name": "__radd__",
+      "lineno": 1753,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/factory.py",
+      "class": "ArrowFactory",
+      "name": "__init__",
+      "lineno": 31,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/formatter.py",
+      "class": "DateTimeFormatter",
+      "name": "__init__",
+      "lineno": 34,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "__init__",
+      "lineno": 126,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "Locale",
+      "name": "_ordinal_number",
+      "lineno": 266,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "ItalianLocale",
+      "name": "_ordinal_number",
+      "lineno": 474,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "SpanishLocale",
+      "name": "_ordinal_number",
+      "lineno": 549,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "FinnishLocale",
+      "name": "_ordinal_number",
+      "lineno": 945,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "GermanBaseLocale",
+      "name": "_ordinal_number",
+      "lineno": 2106,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "NorwegianLocale",
+      "name": "_ordinal_number",
+      "lineno": 2228,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "NewNorwegianLocale",
+      "name": "_ordinal_number",
+      "lineno": 2299,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "TagalogLocale",
+      "name": "_ordinal_number",
+      "lineno": 2447,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "DanishLocale",
+      "name": "_ordinal_number",
+      "lineno": 3047,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "EsperantoLocale",
+      "name": "_ordinal_number",
+      "lineno": 4005,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "LuxembourgishLocale",
+      "name": "_ordinal_number",
+      "lineno": 5652,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    },
+    {
+      "module": "arrow/locales.py",
+      "class": "AmharicLocale",
+      "name": "_ordinal_number",
+      "lineno": 6459,
+      "loc": 2,
+      "cc_mccabe": 1,
+      "cc_estrutural": 1
+    }
+  ]
+}
