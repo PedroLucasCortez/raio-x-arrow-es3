@@ -1,0 +1,235 @@
+Etapa 7 — Inspeção de lacunas de cobertura, # pragma: no cover e alvos de mutação (arrow v1.4.0)
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+1. Trecho das linhas descobertas em arrow/parser.py (linhas 1 a 45)
+
+   1 | """Provides the :class:`Arrow <arrow.parser.DateTimeParser>` class, a better way to parse datetime strings."""
+   2 | 
+   3 | import re
+   4 | from datetime import datetime, timedelta, timezone
+   5 | from datetime import tzinfo as dt_tzinfo
+   6 | from functools import lru_cache
+   7 | from typing import (
+   8 |     Any,
+   9 |     ClassVar,
+  10 |     Dict,
+  11 |     Iterable,
+  12 |     List,
+  13 |     Literal,
+  14 |     Match,
+  15 |     Optional,
+  16 |     Pattern,
+  17 |     SupportsFloat,
+  18 |     SupportsInt,
+  19 |     Tuple,
+  20 |     TypedDict,
+  21 |     Union,
+  22 |     cast,
+  23 |     overload,
+  24 | )
+  25 | 
+  26 | try:
+  27 |     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+  28 | except ImportError: <-- DESCOBERTA (Etapa 3)
+  29 |     from backports.zoneinfo import ZoneInfo, ZoneInfoNotFoundError  # type: ignore[no-redef] <-- DESCOBERTA (Etapa 3)
+  30 | 
+  31 | from arrow import locales
+  32 | from arrow.constants import DEFAULT_LOCALE
+  33 | from arrow.util import next_weekday, normalize_timestamp
+  34 | 
+  35 | 
+  36 | class ParserError(ValueError):
+  37 |     """
+  38 |     A custom exception class for handling parsing errors in the parser.
+  39 | 
+  40 |     Notes:
+  41 |         This class inherits from the built-in `ValueError` class and is used to raise exceptions
+  42 |         when an error occurs during the parsing process.
+  43 |     """
+  44 | 
+  45 |     pass
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+2. Blocos excluídos da métrica com '# pragma: no cover' em arrow/
+
+Total encontrado: 17 ocorrências
+  - arrow/api.py:29 -> ) -> Arrow: ...  # pragma: no cover
+  - arrow/api.py:38 -> ) -> Arrow: ...  # pragma: no cover
+  - arrow/api.py:58 -> ) -> Arrow: ...  # pragma: no cover
+  - arrow/api.py:69 -> ) -> Arrow: ...  # pragma: no cover
+  - arrow/api.py:80 -> ) -> Arrow: ...  # pragma: no cover
+  - arrow/arrow.py:1758 -> pass  # pragma: no cover
+  - arrow/arrow.py:1762 -> pass  # pragma: no cover
+  - arrow/constants.py:15 -> except (OverflowError, ValueError, OSError):  # pragma: no cover
+  - arrow/factory.py:41 -> ) -> Arrow: ...  # pragma: no cover
+  - arrow/factory.py:61 -> ) -> Arrow: ...  # pragma: no cover
+  - arrow/factory.py:72 -> ) -> Arrow: ...  # pragma: no cover
+  - arrow/factory.py:83 -> ) -> Arrow: ...  # pragma: no cover
+  - arrow/parser.py:557 -> ) -> None: ...  # pragma: no cover
+  - arrow/parser.py:565 -> ) -> None: ...  # pragma: no cover
+  - arrow/parser.py:573 -> ) -> None: ...  # pragma: no cover
+  - arrow/parser.py:581 -> ) -> None: ...  # pragma: no cover
+  - arrow/parser.py:589 -> ) -> None: ...  # pragma: no cover
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+3. Alvo de teste e mutação A — DateTimeParser._parse_multiformat (arrow/parser.py)
+
+ 828 |         )
+ 829 | 
+ 830 |     def _parse_multiformat(self, string: str, formats: Iterable[str]) -> datetime:
+ 831 |         """
+ 832 |         Parse a date and time string using multiple formats.
+ 833 | 
+ 834 |         Tries to parse the provided string with each format in the given `formats`
+ 835 |         iterable, returning the resulting `datetime` object if a match is found. If no
+ 836 |         format matches the string, a `ParserError` is raised.
+ 837 | 
+ 838 |         :param string: The date and time string to parse.
+ 839 |         :type string: str
+ 840 |         :param formats: An iterable of date and time format strings to try, in order.
+ 841 |         :type formats: Iterable[str]
+ 842 |         :returns: The parsed date and time.
+ 843 |         :rtype: datetime.datetime
+ 844 |         :raises ParserError: If no format matches the input string.
+ 845 |         """
+ 846 |         _datetime: Optional[datetime] = None
+ 847 | 
+ 848 |         for fmt in formats:
+ 849 |             try:
+ 850 |                 _datetime = self.parse(string, fmt)
+ 851 |                 break
+ 852 |             except ParserMatchError:
+ 853 |                 pass
+ 854 | 
+ 855 |         if _datetime is None:
+ 856 |             supported_formats = ", ".join(formats)
+ 857 |             raise ParserError(
+ 858 |                 f"Could not match input {string!r} to any of the following formats: {supported_formats}."
+ 859 |             )
+ 860 | 
+ 861 |         return _datetime
+ 862 | 
+ 863 |     # generates a capture group of choices separated by an OR operator
+ 864 |     @staticmethod
+ 865 |     def _generate_choice_re(
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+4. Alvo de teste e mutação B — arrow/util.py (completo)
+
+   1 | """Helpful functions used internally within arrow."""
+   2 | 
+   3 | import datetime
+   4 | from typing import Any, Optional, cast
+   5 | 
+   6 | from dateutil.rrule import WEEKLY, rrule
+   7 | 
+   8 | from arrow.constants import (
+   9 |     MAX_ORDINAL,
+  10 |     MAX_TIMESTAMP,
+  11 |     MAX_TIMESTAMP_MS,
+  12 |     MAX_TIMESTAMP_US,
+  13 |     MIN_ORDINAL,
+  14 | )
+  15 | 
+  16 | 
+  17 | def next_weekday(
+  18 |     start_date: Optional[datetime.date], weekday: int
+  19 | ) -> datetime.datetime:
+  20 |     """Get next weekday from the specified start date.
+  21 | 
+  22 |     :param start_date: Datetime object representing the start date.
+  23 |     :param weekday: Next weekday to obtain. Can be a value between 0 (Monday) and 6 (Sunday).
+  24 |     :return: Datetime object corresponding to the next weekday after start_date.
+  25 | 
+  26 |     Usage::
+  27 | 
+  28 |         # Get first Monday after epoch
+  29 |         >>> next_weekday(datetime(1970, 1, 1), 0)
+  30 |         1970-01-05 00:00:00
+  31 | 
+  32 |         # Get first Thursday after epoch
+  33 |         >>> next_weekday(datetime(1970, 1, 1), 3)
+  34 |         1970-01-01 00:00:00
+  35 | 
+  36 |         # Get first Sunday after epoch
+  37 |         >>> next_weekday(datetime(1970, 1, 1), 6)
+  38 |         1970-01-04 00:00:00
+  39 |     """
+  40 |     if weekday < 0 or weekday > 6:
+  41 |         raise ValueError("Weekday must be between 0 (Monday) and 6 (Sunday).")
+  42 |     return cast(
+  43 |         datetime.datetime,
+  44 |         rrule(freq=WEEKLY, dtstart=start_date, byweekday=weekday, count=1)[0],
+  45 |     )
+  46 | 
+  47 | 
+  48 | def is_timestamp(value: Any) -> bool:
+  49 |     """Check if value is a valid timestamp."""
+  50 |     if isinstance(value, bool):
+  51 |         return False
+  52 |     if not isinstance(value, (int, float, str)):
+  53 |         return False
+  54 |     try:
+  55 |         float(value)
+  56 |         return True
+  57 |     except ValueError:
+  58 |         return False
+  59 | 
+  60 | 
+  61 | def validate_ordinal(value: Any) -> None:
+  62 |     """Raise an exception if value is an invalid Gregorian ordinal.
+  63 | 
+  64 |     :param value: the input to be checked
+  65 | 
+  66 |     """
+  67 |     if isinstance(value, bool) or not isinstance(value, int):
+  68 |         raise TypeError(f"Ordinal must be an integer (got type {type(value)}).")
+  69 |     if not (MIN_ORDINAL <= value <= MAX_ORDINAL):
+  70 |         raise ValueError(f"Ordinal {value} is out of range.")
+  71 | 
+  72 | 
+  73 | def normalize_timestamp(timestamp: float) -> float:
+  74 |     """Normalize millisecond and microsecond timestamps into normal timestamps."""
+  75 |     if timestamp > MAX_TIMESTAMP:
+  76 |         if timestamp < MAX_TIMESTAMP_MS:
+  77 |             timestamp /= 1000
+  78 |         elif timestamp < MAX_TIMESTAMP_US:
+  79 |             timestamp /= 1_000_000
+  80 |         else:
+  81 |             raise ValueError(f"The specified timestamp {timestamp!r} is too large.")
+  82 |     return timestamp
+  83 | 
+  84 | 
+  85 | # Credit to https://stackoverflow.com/a/1700069
+  86 | def iso_to_gregorian(iso_year: int, iso_week: int, iso_day: int) -> datetime.date:
+  87 |     """Converts an ISO week date into a datetime object.
+  88 | 
+  89 |     :param iso_year: the year
+  90 |     :param iso_week: the week number, each year has either 52 or 53 weeks
+  91 |     :param iso_day: the day numbered 1 through 7, beginning with Monday
+  92 | 
+  93 |     """
+  94 | 
+  95 |     if not 1 <= iso_week <= 53:
+  96 |         raise ValueError("ISO Calendar week value must be between 1-53.")
+  97 | 
+  98 |     if not 1 <= iso_day <= 7:
+  99 |         raise ValueError("ISO Calendar day value must be between 1-7")
+ 100 | 
+ 101 |     # The first week of the year always contains 4 Jan.
+ 102 |     fourth_jan = datetime.date(iso_year, 1, 4)
+ 103 |     delta = datetime.timedelta(fourth_jan.isoweekday() - 1)
+ 104 |     year_start = fourth_jan - delta
+ 105 |     gregorian = year_start + datetime.timedelta(days=iso_day - 1, weeks=iso_week - 1)
+ 106 | 
+ 107 |     return gregorian
+ 108 | 
+ 109 | 
+ 110 | def validate_bounds(bounds: str) -> None:
+ 111 |     if bounds != "()" and bounds != "(]" and bounds != "[)" and bounds != "[]":
+ 112 |         raise ValueError(
+ 113 |             "Invalid bounds. Please select between '()', '(]', '[)', or '[]'."
+ 114 |         )
+ 115 | 
+ 116 | 
+ 117 | __all__ = ["next_weekday", "is_timestamp", "validate_ordinal", "iso_to_gregorian"]

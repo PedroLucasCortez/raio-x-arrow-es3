@@ -1,0 +1,35 @@
+Etapa 7 — Teste de Mutação (Antes vs. Depois dos Novos Testes | arrow v1.4.0)
+
+Total de mutantes avaliados            : 20
+Mortos ANTES (suíte oficial v1.4.0)    : 11/20 (55.0%)
+Mortos DEPOIS (oficial + novos testes) : 20/20 (100.0%)
+Ganho líquido dos novos testes         : +9 mutantes mortos (+45.0 p.p.)
+Tempo total de execução                : 104.35s
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+Detalhamento por mutante
+
+ID   Local          Antes       Novos       Depois      Mutação
+-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
+M01  util.py:40     MORTO       MORTO       MORTO       ROR: limite inferior weekday=0
+M02  util.py:40     MORTO       MORTO       MORTO       ROR: limite superior weekday=6
+M03  util.py:40     MORTO       MORTO       MORTO       LCR: or -> and em next_weekday
+M04  util.py:50     MORTO       SOBREVIVEU  MORTO       BCR: remove guarda bool em is_timestamp
+M05  util.py:53     MORTO       SOBREVIVEU  MORTO       CBR: aceita tipo inválido em is_timestamp
+M06  util.py:67     MORTO       MORTO       MORTO       BCR: remove guarda bool em validate_ordinal
+M07  util.py:69     MORTO       MORTO       MORTO       ROR: limite inferior MIN_ORDINAL
+M08  util.py:69     MORTO       MORTO       MORTO       ROR: limite superior MAX_ORDINAL
+M09  util.py:75     SOBREVIVEU  MORTO       MORTO       ROR: fronteira MAX_TIMESTAMP [GANHO]
+M10  util.py:76     SOBREVIVEU  MORTO       MORTO       ROR: fronteira MAX_TIMESTAMP_MS [GANHO]
+M11  util.py:77     MORTO       SOBREVIVEU  MORTO       AOR: divisor ms 1000 -> 100
+M12  util.py:78     SOBREVIVEU  MORTO       MORTO       ROR: fronteira MAX_TIMESTAMP_US [GANHO]
+M13  util.py:79     MORTO       MORTO       MORTO       AOR: divisor us 1_000_000 -> 100_000
+M14  util.py:95     SOBREVIVEU  MORTO       MORTO       ROR: limite inferior iso_week=1 [GANHO]
+M15  util.py:95     SOBREVIVEU  MORTO       MORTO       ROR: limite superior iso_week=53 [GANHO]
+M16  util.py:98     SOBREVIVEU  MORTO       MORTO       ROR: limite inferior iso_day=1 [GANHO]
+M17  util.py:98     SOBREVIVEU  MORTO       MORTO       ROR: limite superior iso_day=7 [GANHO]
+M18  util.py:111    SOBREVIVEU  MORTO       MORTO       LCR: remove validacao de '[]' [GANHO]
+M19  parser.py:851  SOBREVIVEU  MORTO       MORTO       SDL: remove break no 1º formato válido [GANHO]
+M20  parser.py:852  MORTO       MORTO       MORTO       EXR: captura genérica em _parse_multiformat
+
+Relatório JSON salvo em: C:\es3\raio-x-arrow-es3\reports\etapa7_mutacao.json
