@@ -1,0 +1,108 @@
+Etapa 4 — Métricas de projeto (arrow v1.4.0 | Cap. 5.7 - Marco Tulio Valente)
+
+Total de classes: 93 (9 classes principais + 84 subclasses de Locale)
+Total de funções/métodos analisados (sem @overload): 158
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+1. Classes principais (CORE) — LCOM, CBO e WMC/CC
+
+Classe                 Mod            LOC Met Atr | LCOM1 LCOM4  L-HS | CBOi CBOi* CBOe CBOt |  WMC CCmax CCmed
+-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
+Arrow                  arrow.py      1822  68  15 |   618     8  0.95 |    3     3   13   16 |  218    40  3.21
+DateTimeParser         parser.py      741   8   6 |    24     1  0.95 |    5     5    5   10 |   91    28 11.38
+DateTimeFormatter      formatter.py   118   3   2 |     1     1  0.75 |    1     1    4    5 |   45    43 15.00
+ArrowFactory           factory.py     318   4   1 |     0     1  0.00 |    3     3    7   10 |   33    28  8.25
+Locale                 locales.py     210  17  11 |   130     9  0.98 |    0     0    1    1 |   33     6  1.94
+TzinfoParser           parser.py       53   1   1 |     0     1  0.00 |    1     1    7    8 |    8     8  8.00
+_Parts                 parser.py       38   0   0 |     0     0  0.00 |    0     0    1    1 |    0     0  0.00
+ParserError            parser.py       10   0   0 |     0     0  0.00 |    0     0    0    0 |    0     0  0.00
+ParserMatchError       parser.py       10   0   0 |     0     0  0.00 |    1     0    0    1 |    0     0  0.00
+
+Legenda: CBOi = classes internas (c/ herança) | CBOi* = internas (s/ herança) | CBOe = externas | CBOt = total
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+2. Detalhe de acoplamento (CBO) das classes principais
+
+* Arrow (arrow/arrow.py):
+    Interno (3): DateTimeFormatter, ParserError, TzinfoParser
+    Externo (13): calendar, datetime.date, datetime.datetime, datetime.time, datetime.timedelta, datetime.timezone, datetime.tzinfo, dateutil.relativedelta.relativedelta, dateutil.tz, math.trunc, re, sys, time.struct_time
+* ArrowFactory (arrow/factory.py):
+    Interno (3): Arrow, DateTimeParser, TzinfoParser
+    Externo (7): calendar, datetime.date, datetime.datetime, datetime.timezone, datetime.tzinfo, decimal.Decimal, time.struct_time
+* DateTimeParser (arrow/parser.py):
+    Interno (5): Locale, ParserError, ParserMatchError, TzinfoParser, _Parts
+    Externo (5): datetime.datetime, datetime.timedelta, datetime.timezone, functools.lru_cache, re
+* TzinfoParser (arrow/parser.py):
+    Interno (1): ParserError
+    Externo (7): backports.zoneinfo.ZoneInfo, backports.zoneinfo.ZoneInfoNotFoundError, datetime.datetime, datetime.timedelta, datetime.timezone, datetime.tzinfo, re
+* DateTimeFormatter (arrow/formatter.py):
+    Interno (1): Locale
+    Externo (4): datetime.datetime, datetime.timedelta, datetime.timezone, re
+* Locale (arrow/locales.py):
+    Interno (0): (nenhum)
+    Externo (1): math.trunc
+* ParserMatchError (arrow/parser.py):
+    Interno (1): ParserError
+    Externo (0): (nenhum)
+* _Parts (arrow/parser.py):
+    Interno (0): (nenhum)
+    Externo (1): datetime.tzinfo
+* ParserError (arrow/parser.py):
+    Interno (0): (nenhum)
+    Externo (0): (nenhum)
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+3. Resumo das subclasses de Locale (arrow/locales.py)
+
+Total de subclasses de Locale: 84
+Subclasses apenas declarativas (0 métodos, só tabelas/atributos): 52
+Subclasses com métodos próprios (>=1 método): 32
+Top subclasses de Locale com maior WMC:
+  - HebrewLocale               LOC=108 | Met= 2 | LCOM1= 1 | LCOM4=1 | CBOi=1 | WMC=11 | CCmax= 6
+  - EnglishLocale              LOC=113 | Met= 2 | LCOM1= 1 | LCOM4=2 | CBOi=1 | WMC= 8 | CCmax= 5
+  - CzechLocale                LOC=128 | Met= 1 | LCOM1= 0 | LCOM4=1 | CBOi=1 | WMC= 8 | CCmax= 8
+  - SlovakLocale               LOC=128 | Met= 1 | LCOM1= 0 | LCOM4=1 | CBOi=1 | WMC= 8 | CCmax= 8
+  - KoreanLocale               LOC=112 | Met= 2 | LCOM1= 1 | LCOM4=2 | CBOi=1 | WMC= 7 | CCmax= 5
+  - SlavicBaseLocale           LOC= 16 | Met= 1 | LCOM1= 0 | LCOM4=1 | CBOi=1 | WMC= 7 | CCmax= 7
+  - BengaliLocale              LOC= 79 | Met= 1 | LCOM1= 0 | LCOM4=1 | CBOi=1 | WMC= 7 | CCmax= 7
+  - OdiaLocale                 LOC= 88 | Met= 1 | LCOM1= 0 | LCOM4=1 | CBOi=1 | WMC= 7 | CCmax= 7
+  - ThaiLocale                 LOC= 98 | Met= 3 | LCOM1= 1 | LCOM4=2 | CBOi=1 | WMC= 6 | CCmax= 4
+  - LaotianLocale              LOC=105 | Met= 3 | LCOM1= 1 | LCOM4=2 | CBOi=1 | WMC= 6 | CCmax= 4
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+4. Top 20 métodos e funções por complexidade ciclomática (CC)
+
+ # Módulo             Classe.Método                               L  LOC CC(McCabe) CC(Estr.)
+-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
+ 1 formatter.py       DateTimeFormatter._format_token            43   98         43        41
+ 2 arrow.py           Arrow.humanize                           1133  210         40        38
+ 3 factory.py         ArrowFactory.get                           85  213         28        24
+ 4 parser.py          DateTimeParser._parse_token               591  103         28        27
+ 5 parser.py          DateTimeParser.parse_iso                  252  120         22        16
+ 6 parser.py          DateTimeParser._build_datetime            696  133         20        17
+ 7 arrow.py           Arrow.dehumanize                         1344  138         17        17
+ 8 arrow.py           Arrow.span                                504   93         12        12
+ 9 arrow.py           Arrow.range                               418   85          9         6
+10 arrow.py           Arrow.span_range                          643   80          9         9
+11 parser.py          DateTimeParser.parse                      373   67          9         9
+12 parser.py          TzinfoParser.parse                        895   43          8         7
+13 locales.py         CzechLocale._format_timeframe            3294   26          8         6
+14 locales.py         SlovakLocale._format_timeframe           3425   25          8         6
+15 arrow.py           Arrow.is_between                         1485   57          7         3
+16 arrow.py           Arrow.replace                             950   45          7         7
+17 arrow.py           Arrow.__init__                            148   30          7         4
+18 locales.py         SlavicBaseLocale._format_timeframe       1333   13          7         4
+19 locales.py         BengaliLocale._ordinal_number            4283   12          7         6
+20 locales.py         OdiaLocale._ordinal_number               5465   12          7         6
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+5. Distribuição geral de complexidade ciclomática (Todas as funções/métodos)
+
+  1-5 (simples)                       :  133 ( 84.2%)
+  6-10 (moderado)                     :   17 ( 10.8%)
+  11-20 (complexo)                    :    3 (  1.9%)
+  >20 (muito complexo / risco alto)   :    5 (  3.2%)
+  Média geral de CC (McCabe)          : 3.75
+  Mediana / Máximo                    : 2 / 43
+
+Relatório JSON salvo em: C:\es3\raio-x-arrow-es3\reports\etapa4_metricas.json

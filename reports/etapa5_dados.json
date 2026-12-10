@@ -1,0 +1,976 @@
+{
+  "total_test_functions": 669,
+  "total_with_doubles": 14,
+  "arrow_pytz_simplejson_count": 1,
+  "time_calls_without_double": 37,
+  "zero_checks_count": 15,
+  "skipped_count": 2,
+  "sample_count": 17,
+  "doubles_tests": [
+    {
+      "file": "test_api.py",
+      "class": "TestModule",
+      "name": "test_get",
+      "qualname": "TestModule.test_get",
+      "lineno": 5,
+      "end_lineno": 8,
+      "loc": 4,
+      "decorators": [],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.patch"
+      ],
+      "double_signals": [
+        "return_value"
+      ],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_get(self, mocker):\n        mocker.patch(\"arrow.api._factory.get\", return_value=\"result\")\n\n        assert arrow.api.get() == \"result\""
+    },
+    {
+      "file": "test_api.py",
+      "class": "TestModule",
+      "name": "test_utcnow",
+      "qualname": "TestModule.test_utcnow",
+      "lineno": 10,
+      "end_lineno": 13,
+      "loc": 4,
+      "decorators": [],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.patch"
+      ],
+      "double_signals": [
+        "return_value"
+      ],
+      "time_calls": [
+        "arrow.api.utcnow"
+      ],
+      "ext_libs": [],
+      "source": "    def test_utcnow(self, mocker):\n        mocker.patch(\"arrow.api._factory.utcnow\", return_value=\"utcnow\")\n\n        assert arrow.api.utcnow() == \"utcnow\""
+    },
+    {
+      "file": "test_api.py",
+      "class": "TestModule",
+      "name": "test_now",
+      "qualname": "TestModule.test_now",
+      "lineno": 15,
+      "end_lineno": 18,
+      "loc": 4,
+      "decorators": [],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.patch"
+      ],
+      "double_signals": [
+        "return_value"
+      ],
+      "time_calls": [
+        "arrow.api.now"
+      ],
+      "ext_libs": [],
+      "source": "    def test_now(self, mocker):\n        mocker.patch(\"arrow.api._factory.now\", tz=\"tz\", return_value=\"now\")\n\n        assert arrow.api.now(\"tz\") == \"now\""
+    },
+    {
+      "file": "test_arrow.py",
+      "class": "TestArrowHumanize",
+      "name": "test_untranslated_granularity",
+      "qualname": "TestArrowHumanize.test_untranslated_granularity",
+      "lineno": 2307,
+      "end_lineno": 2315,
+      "loc": 9,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 0,
+      "raises_count": 1,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.patch.dict"
+      ],
+      "double_signals": [],
+      "time_calls": [
+        "arrow.Arrow.utcnow"
+      ],
+      "ext_libs": [],
+      "source": "    def test_untranslated_granularity(self, mocker):\n        arw = arrow.Arrow.utcnow()\n        later = arw.shift(weeks=1)\n\n        # simulate an untranslated timeframe key\n        mocker.patch.dict(\"arrow.locales.EnglishLocale.timeframes\")\n        del arrow.locales.EnglishLocale.timeframes[\"week\"]\n        with pytest.raises(ValueError):\n            arw.humanize(later, granularity=\"week\")"
+    },
+    {
+      "file": "test_locales.py",
+      "class": "TestModule",
+      "name": "test_get_locale",
+      "qualname": "TestModule.test_get_locale",
+      "lineno": 52,
+      "end_lineno": 71,
+      "loc": 20,
+      "decorators": [],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 3,
+      "raises_count": 1,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 4,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.Mock",
+        "mocker.patch.dict"
+      ],
+      "double_signals": [
+        "return_value"
+      ],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_get_locale(self, mocker):\n        mock_locale = mocker.Mock()\n        mock_locale_cls = mocker.Mock()\n        mock_locale_cls.return_value = mock_locale\n\n        with pytest.raises(ValueError):\n            arrow.locales.get_locale(\"locale-name\")\n\n        cls_dict = arrow.locales._locale_map\n        mocker.patch.dict(cls_dict, {\"locale-name\": mock_locale_cls})\n\n        result = arrow.locales.get_locale(\"locale_name\")\n        assert result == mock_locale\n\n        # Capitalization and hyphenation should still yield the same locale\n        result = arrow.locales.get_locale(\"locale-name\")\n        assert result == mock_locale\n\n        result = arrow.locales.get_locale(\"locale-NAME\")\n        assert result == mock_locale"
+    },
+    {
+      "file": "test_locales.py",
+      "class": "TestModule",
+      "name": "test_get_locale_by_class_name",
+      "qualname": "TestModule.test_get_locale_by_class_name",
+      "lineno": 73,
+      "end_lineno": 87,
+      "loc": 15,
+      "decorators": [],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 1,
+      "warns_count": 0,
+      "mock_assert_count": 1,
+      "total_checks": 3,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.Mock",
+        "mocker.patch.object"
+      ],
+      "double_signals": [
+        "return_value",
+        "verificacao_comportamento(Mock/Spy)"
+      ],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_get_locale_by_class_name(self, mocker):\n        mock_locale_cls = mocker.Mock()\n        mock_locale_obj = mock_locale_cls.return_value = mocker.Mock()\n\n        globals_fn = mocker.Mock()\n        globals_fn.return_value = {\"NonExistentLocale\": mock_locale_cls}\n\n        with pytest.raises(ValueError):\n            arrow.locales.get_locale_by_class_name(\"NonExistentLocale\")\n\n        mocker.patch.object(locales, \"globals\", globals_fn)\n        result = arrow.locales.get_locale_by_class_name(\"NonExistentLocale\")\n\n        mock_locale_cls.assert_called_once_with()\n        assert result == mock_locale_obj"
+    },
+    {
+      "file": "test_parser.py",
+      "class": "TestDateTimeParser",
+      "name": "test_parse_multiformat",
+      "qualname": "TestDateTimeParser.test_parse_multiformat",
+      "lineno": 24,
+      "end_lineno": 44,
+      "loc": 21,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 1,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 2,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.Mock",
+        "mocker.patch"
+      ],
+      "double_signals": [
+        "return_value",
+        "side_effect"
+      ],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_parse_multiformat(self, mocker):\n        mocker.patch(\n            \"arrow.parser.DateTimeParser.parse\",\n            string=\"str\",\n            fmt=\"fmt_a\",\n            side_effect=parser.ParserError,\n        )\n\n        with pytest.raises(parser.ParserError):\n            self.parser._parse_multiformat(\"str\", [\"fmt_a\"])\n\n        mock_datetime = mocker.Mock()\n        mocker.patch(\n            \"arrow.parser.DateTimeParser.parse\",\n            string=\"str\",\n            fmt=\"fmt_b\",\n            return_value=mock_datetime,\n        )\n\n        result = self.parser._parse_multiformat(\"str\", [\"fmt_a\", \"fmt_b\"])\n        assert result == mock_datetime"
+    },
+    {
+      "file": "test_parser.py",
+      "class": "TestDateTimeParser",
+      "name": "test_parse_multiformat_all_fail",
+      "qualname": "TestDateTimeParser.test_parse_multiformat_all_fail",
+      "lineno": 46,
+      "end_lineno": 62,
+      "loc": 17,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 0,
+      "raises_count": 1,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.patch"
+      ],
+      "double_signals": [
+        "side_effect"
+      ],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_parse_multiformat_all_fail(self, mocker):\n        mocker.patch(\n            \"arrow.parser.DateTimeParser.parse\",\n            string=\"str\",\n            fmt=\"fmt_a\",\n            side_effect=parser.ParserError,\n        )\n\n        mocker.patch(\n            \"arrow.parser.DateTimeParser.parse\",\n            string=\"str\",\n            fmt=\"fmt_b\",\n            side_effect=parser.ParserError,\n        )\n\n        with pytest.raises(parser.ParserError):\n            self.parser._parse_multiformat(\"str\", [\"fmt_a\", \"fmt_b\"])"
+    },
+    {
+      "file": "test_parser.py",
+      "class": "TestDateTimeParser",
+      "name": "test_parse_multiformat_unself_expected_fail",
+      "qualname": "TestDateTimeParser.test_parse_multiformat_unself_expected_fail",
+      "lineno": 64,
+      "end_lineno": 76,
+      "loc": 13,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 0,
+      "raises_count": 1,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.patch"
+      ],
+      "double_signals": [
+        "side_effect"
+      ],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_parse_multiformat_unself_expected_fail(self, mocker):\n        class UnselfExpectedError(Exception):\n            pass\n\n        mocker.patch(\n            \"arrow.parser.DateTimeParser.parse\",\n            string=\"str\",\n            fmt=\"fmt_a\",\n            side_effect=UnselfExpectedError,\n        )\n\n        with pytest.raises(UnselfExpectedError):\n            self.parser._parse_multiformat(\"str\", [\"fmt_a\", \"fmt_b\"])"
+    },
+    {
+      "file": "test_parser.py",
+      "class": "TestDateTimeParser",
+      "name": "test_parser_no_caching",
+      "qualname": "TestDateTimeParser.test_parser_no_caching",
+      "lineno": 90,
+      "end_lineno": 97,
+      "loc": 8,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.patch"
+      ],
+      "double_signals": [
+        "inspecao:call_count"
+      ],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_parser_no_caching(self, mocker):\n        mocked_parser = mocker.patch(\n            \"arrow.parser.DateTimeParser._generate_pattern_re\", fmt=\"fmt_a\"\n        )\n        self.parser = parser.DateTimeParser(cache_size=0)\n        for _ in range(100):\n            self.parser._generate_pattern_re(\"fmt_a\")\n        assert mocked_parser.call_count == 100"
+    },
+    {
+      "file": "test_parser.py",
+      "class": "TestDateTimeParser",
+      "name": "test_parser_1_line_caching",
+      "qualname": "TestDateTimeParser.test_parser_1_line_caching",
+      "lineno": 99,
+      "end_lineno": 116,
+      "loc": 18,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 6,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 6,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.call",
+        "mocker.patch"
+      ],
+      "double_signals": [
+        "inspecao:call_args_list",
+        "inspecao:call_count"
+      ],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_parser_1_line_caching(self, mocker):\n        mocked_parser = mocker.patch(\"arrow.parser.DateTimeParser._generate_pattern_re\")\n        self.parser = parser.DateTimeParser(cache_size=1)\n\n        for _ in range(100):\n            self.parser._generate_pattern_re(fmt=\"fmt_a\")\n        assert mocked_parser.call_count == 1\n        assert mocked_parser.call_args_list[0] == mocker.call(fmt=\"fmt_a\")\n\n        for _ in range(100):\n            self.parser._generate_pattern_re(fmt=\"fmt_b\")\n        assert mocked_parser.call_count == 2\n        assert mocked_parser.call_args_list[1] == mocker.call(fmt=\"fmt_b\")\n\n        for _ in range(100):\n            self.parser._generate_pattern_re(fmt=\"fmt_a\")\n        assert mocked_parser.call_count == 3\n        assert mocked_parser.call_args_list[2] == mocker.call(fmt=\"fmt_a\")"
+    },
+    {
+      "file": "test_parser.py",
+      "class": "TestDateTimeParser",
+      "name": "test_parser_multiple_line_caching",
+      "qualname": "TestDateTimeParser.test_parser_multiple_line_caching",
+      "lineno": 118,
+      "end_lineno": 139,
+      "loc": 22,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 7,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 7,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.call",
+        "mocker.patch"
+      ],
+      "double_signals": [
+        "inspecao:call_args_list",
+        "inspecao:call_count"
+      ],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_parser_multiple_line_caching(self, mocker):\n        mocked_parser = mocker.patch(\"arrow.parser.DateTimeParser._generate_pattern_re\")\n        self.parser = parser.DateTimeParser(cache_size=2)\n\n        for _ in range(100):\n            self.parser._generate_pattern_re(fmt=\"fmt_a\")\n        assert mocked_parser.call_count == 1\n        assert mocked_parser.call_args_list[0] == mocker.call(fmt=\"fmt_a\")\n\n        for _ in range(100):\n            self.parser._generate_pattern_re(fmt=\"fmt_b\")\n        assert mocked_parser.call_count == 2\n        assert mocked_parser.call_args_list[1] == mocker.call(fmt=\"fmt_b\")\n\n        # fmt_a and fmt_b are in the cache, so no new calls should be made\n        for _ in range(100):\n            self.parser._generate_pattern_re(fmt=\"fmt_a\")\n        for _ in range(100):\n            self.parser._generate_pattern_re(fmt=\"fmt_b\")\n        assert mocked_parser.call_count == 2\n        assert mocked_parser.call_args_list[0] == mocker.call(fmt=\"fmt_a\")\n        assert mocked_parser.call_args_list[1] == mocker.call(fmt=\"fmt_b\")"
+    },
+    {
+      "file": "test_parser.py",
+      "class": "TestDateTimeParserParse",
+      "name": "test_parse_list",
+      "qualname": "TestDateTimeParserParse.test_parse_list",
+      "lineno": 170,
+      "end_lineno": 179,
+      "loc": 10,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.patch"
+      ],
+      "double_signals": [
+        "return_value"
+      ],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_parse_list(self, mocker):\n        mocker.patch(\n            \"arrow.parser.DateTimeParser._parse_multiformat\",\n            string=\"str\",\n            formats=[\"fmt_a\", \"fmt_b\"],\n            return_value=\"result\",\n        )\n\n        result = self.parser.parse(\"str\", [\"fmt_a\", \"fmt_b\"])\n        assert result == \"result\""
+    },
+    {
+      "file": "test_parser.py",
+      "class": "TestDateTimeParserParse",
+      "name": "test_parse_unrecognized_token",
+      "qualname": "TestDateTimeParserParse.test_parse_unrecognized_token",
+      "lineno": 181,
+      "end_lineno": 188,
+      "loc": 8,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 0,
+      "raises_count": 1,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.patch.dict"
+      ],
+      "double_signals": [],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_parse_unrecognized_token(self, mocker):\n        mocker.patch.dict(\"arrow.parser.DateTimeParser._BASE_INPUT_RE_MAP\")\n        del arrow.parser.DateTimeParser._BASE_INPUT_RE_MAP[\"YYYY\"]\n\n        # need to make another local parser to apply patch changes\n        _parser = parser.DateTimeParser()\n        with pytest.raises(parser.ParserError):\n            _parser.parse(\"2013-01-01\", \"YYYY-MM-DD\")"
+    }
+  ],
+  "arrow_pytz_simplejson": [
+    {
+      "file": "test_arrow.py",
+      "class": "TestTestArrowInit",
+      "name": "test_init_pytz_timezone",
+      "qualname": "TestTestArrowInit.test_init_pytz_timezone",
+      "lineno": 65,
+      "end_lineno": 73,
+      "loc": 9,
+      "decorators": [],
+      "params": [],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [],
+      "ext_libs": [
+        "pytz"
+      ],
+      "source": "    def test_init_pytz_timezone(self):\n        result = arrow.Arrow(\n            2013, 2, 2, 12, 30, 45, 999999, tzinfo=pytz.timezone(\"Europe/Paris\")\n        )\n        self.expected = datetime(\n            2013, 2, 2, 12, 30, 45, 999999, tzinfo=ZoneInfo(\"Europe/Paris\")\n        )\n        assert result._datetime == self.expected\n        assert_datetime_equality(result._datetime, self.expected, 1)"
+    }
+  ],
+  "sample_tests": [
+    {
+      "file": "test_api.py",
+      "class": "TestModule",
+      "name": "test_get",
+      "qualname": "TestModule.test_get",
+      "lineno": 5,
+      "end_lineno": 8,
+      "loc": 4,
+      "decorators": [],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.patch"
+      ],
+      "double_signals": [
+        "return_value"
+      ],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_get(self, mocker):\n        mocker.patch(\"arrow.api._factory.get\", return_value=\"result\")\n\n        assert arrow.api.get() == \"result\""
+    },
+    {
+      "file": "test_api.py",
+      "class": "TestModule",
+      "name": "test_factory",
+      "qualname": "TestModule.test_factory",
+      "lineno": 20,
+      "end_lineno": 27,
+      "loc": 8,
+      "decorators": [],
+      "params": [],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 2,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 2,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [
+        "result.utcnow"
+      ],
+      "ext_libs": [],
+      "source": "    def test_factory(self):\n        class MockCustomArrowClass(arrow.Arrow):\n            pass\n\n        result = arrow.api.factory(MockCustomArrowClass)\n\n        assert isinstance(result, arrow.factory.ArrowFactory)\n        assert isinstance(result.utcnow(), MockCustomArrowClass)"
+    },
+    {
+      "file": "test_factory.py",
+      "class": "TestGet",
+      "name": "test_kwarg_tzinfo_string",
+      "qualname": "TestGet.test_kwarg_tzinfo_string",
+      "lineno": 140,
+      "end_lineno": 150,
+      "loc": 11,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 0,
+      "raises_count": 1,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [
+        "datetime.now"
+      ],
+      "ext_libs": [],
+      "source": "    def test_kwarg_tzinfo_string(self):\n        self.expected = (\n            datetime.now(timezone.utc)\n            .replace(tzinfo=tz.tzutc())\n            .astimezone(ZoneInfo(\"US/Pacific\"))\n        )\n\n        assert_datetime_equality(self.factory.get(tzinfo=\"US/Pacific\"), self.expected)\n\n        with pytest.raises(ParserError):\n            self.factory.get(tzinfo=\"US/PacificInvalidTzinfo\")"
+    },
+    {
+      "file": "test_factory.py",
+      "class": "TestGet",
+      "name": "test_one_arg_expanded_timestamp",
+      "qualname": "TestGet.test_one_arg_expanded_timestamp",
+      "lineno": 69,
+      "end_lineno": 79,
+      "loc": 11,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 2,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 2,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_one_arg_expanded_timestamp(self):\n        millisecond_timestamp = 1591328104308\n        microsecond_timestamp = 1591328104308505\n\n        # Regression test for issue #796\n        assert self.factory.get(millisecond_timestamp) == datetime.fromtimestamp(\n            1591328104.308, timezone.utc\n        ).replace(tzinfo=tz.tzutc())\n        assert self.factory.get(microsecond_timestamp) == datetime.fromtimestamp(\n            1591328104.308505, timezone.utc\n        ).replace(tzinfo=tz.tzutc())"
+    },
+    {
+      "file": "test_arrow.py",
+      "class": "TestArrowHumanize",
+      "name": "test_untranslated_granularity",
+      "qualname": "TestArrowHumanize.test_untranslated_granularity",
+      "lineno": 2307,
+      "end_lineno": 2315,
+      "loc": 9,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 0,
+      "raises_count": 1,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.patch.dict"
+      ],
+      "double_signals": [],
+      "time_calls": [
+        "arrow.Arrow.utcnow"
+      ],
+      "ext_libs": [],
+      "source": "    def test_untranslated_granularity(self, mocker):\n        arw = arrow.Arrow.utcnow()\n        later = arw.shift(weeks=1)\n\n        # simulate an untranslated timeframe key\n        mocker.patch.dict(\"arrow.locales.EnglishLocale.timeframes\")\n        del arrow.locales.EnglishLocale.timeframes[\"week\"]\n        with pytest.raises(ValueError):\n            arw.humanize(later, granularity=\"week\")"
+    },
+    {
+      "file": "test_arrow.py",
+      "class": "TestTestArrowInit",
+      "name": "test_init_pytz_timezone",
+      "qualname": "TestTestArrowInit.test_init_pytz_timezone",
+      "lineno": 65,
+      "end_lineno": 73,
+      "loc": 9,
+      "decorators": [],
+      "params": [],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [],
+      "ext_libs": [
+        "pytz"
+      ],
+      "source": "    def test_init_pytz_timezone(self):\n        result = arrow.Arrow(\n            2013, 2, 2, 12, 30, 45, 999999, tzinfo=pytz.timezone(\"Europe/Paris\")\n        )\n        self.expected = datetime(\n            2013, 2, 2, 12, 30, 45, 999999, tzinfo=ZoneInfo(\"Europe/Paris\")\n        )\n        assert result._datetime == self.expected\n        assert_datetime_equality(result._datetime, self.expected, 1)"
+    },
+    {
+      "file": "test_arrow.py",
+      "class": "TestTestArrowFactory",
+      "name": "test_fromordinal",
+      "qualname": "TestTestArrowFactory.test_fromordinal",
+      "lineno": 195,
+      "end_lineno": 210,
+      "loc": 16,
+      "decorators": [],
+      "params": [],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 3,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 4,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [
+        "arrow.Arrow.utcnow"
+      ],
+      "ext_libs": [],
+      "source": "    def test_fromordinal(self):\n        timestamp = 1607066909.937968\n        with pytest.raises(TypeError):\n            arrow.Arrow.fromordinal(timestamp)\n        with pytest.raises(ValueError):\n            arrow.Arrow.fromordinal(int(timestamp))\n\n        ordinal = arrow.Arrow.utcnow().toordinal()\n\n        with pytest.raises(TypeError):\n            arrow.Arrow.fromordinal(str(ordinal))\n\n        result = arrow.Arrow.fromordinal(ordinal)\n        dt = datetime.fromordinal(ordinal)\n\n        assert result.naive == dt"
+    },
+    {
+      "file": "test_arrow.py",
+      "class": "TestArrowHumanize",
+      "name": "test_years",
+      "qualname": "TestArrowHumanize.test_years",
+      "lineno": 2245,
+      "end_lineno": 2258,
+      "loc": 14,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 5,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 5,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_years(self):\n        later = self.now.shift(years=2)\n\n        assert self.now.humanize(later) == \"2 years ago\"\n        assert later.humanize(self.now) == \"in 2 years\"\n\n        assert self.now.humanize(later, only_distance=True) == \"2 years\"\n        assert later.humanize(self.now, only_distance=True) == \"2 years\"\n\n        arw = arrow.Arrow(2014, 7, 2)\n\n        result = arw.humanize(self.datetime)\n\n        assert result == \"in a year\""
+    },
+    {
+      "file": "test_parser.py",
+      "class": "TestDateTimeParser",
+      "name": "test_parse_multiformat_unself_expected_fail",
+      "qualname": "TestDateTimeParser.test_parse_multiformat_unself_expected_fail",
+      "lineno": 64,
+      "end_lineno": 76,
+      "loc": 13,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 0,
+      "raises_count": 1,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.patch"
+      ],
+      "double_signals": [
+        "side_effect"
+      ],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_parse_multiformat_unself_expected_fail(self, mocker):\n        class UnselfExpectedError(Exception):\n            pass\n\n        mocker.patch(\n            \"arrow.parser.DateTimeParser.parse\",\n            string=\"str\",\n            fmt=\"fmt_a\",\n            side_effect=UnselfExpectedError,\n        )\n\n        with pytest.raises(UnselfExpectedError):\n            self.parser._parse_multiformat(\"str\", [\"fmt_a\", \"fmt_b\"])"
+    },
+    {
+      "file": "test_parser.py",
+      "class": "TestDateTimeParserParse",
+      "name": "test_parse_tz_name_zzz",
+      "qualname": "TestDateTimeParserParse.test_parse_tz_name_zzz",
+      "lineno": 325,
+      "end_lineno": 341,
+      "loc": 17,
+      "decorators": [
+        "pytest.mark.usefixtures",
+        "pytest.mark.parametrize"
+      ],
+      "params": [
+        "full_tz_name"
+      ],
+      "is_parametrized": true,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 3,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 4,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    @pytest.mark.parametrize(\"full_tz_name\", make_full_tz_list())\n    def test_parse_tz_name_zzz(self, full_tz_name):\n        self.expected = datetime(2013, 1, 1, tzinfo=ZoneInfo(full_tz_name))\n        assert (\n            self.parser.parse(f\"2013-01-01 {full_tz_name}\", \"YYYY-MM-DD ZZZ\")\n            == self.expected\n        )\n\n        # note that offsets are not timezones\n        with pytest.raises(ParserError):\n            self.parser.parse(\"2013-01-01 12:30:45.9+1000\", \"YYYY-MM-DDZZZ\")\n\n        with pytest.raises(ParserError):\n            self.parser.parse(\"2013-01-01 12:30:45.9+10:00\", \"YYYY-MM-DDZZZ\")\n\n        with pytest.raises(ParserError):\n            self.parser.parse(\"2013-01-01 12:30:45.9-10\", \"YYYY-MM-DDZZZ\")"
+    },
+    {
+      "file": "test_parser.py",
+      "class": "TestDateTimeParserISO",
+      "name": "test_parse_iso_normalize_whitespace",
+      "qualname": "TestDateTimeParserISO.test_parse_iso_normalize_whitespace",
+      "lineno": 1161,
+      "end_lineno": 1174,
+      "loc": 14,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 2,
+      "raises_count": 2,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 4,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_parse_iso_normalize_whitespace(self):\n        assert self.parser.parse_iso(\n            \"2013-036 \\t  04:05:06Z\", normalize_whitespace=True\n        ) == datetime(2013, 2, 5, 4, 5, 6, tzinfo=tz.tzutc())\n\n        with pytest.raises(ParserError):\n            self.parser.parse_iso(\"2013-036 \\t  04:05:06Z\")\n\n        assert self.parser.parse_iso(\n            \"\\t 2013-05-05T12:30:45.123456 \\t \\n\", normalize_whitespace=True\n        ) == datetime(2013, 5, 5, 12, 30, 45, 123456)\n\n        with pytest.raises(ParserError):\n            self.parser.parse_iso(\"\\t 2013-05-05T12:30:45.123456 \\t \\n\")"
+    },
+    {
+      "file": "test_formatter.py",
+      "class": "TestFormatterFormatToken",
+      "name": "test_timezone_formatter",
+      "qualname": "TestFormatterFormatToken.test_timezone_formatter",
+      "lineno": 129,
+      "end_lineno": 138,
+      "loc": 10,
+      "decorators": [
+        "pytest.mark.usefixtures",
+        "pytest.mark.parametrize"
+      ],
+      "params": [
+        "full_tz_name"
+      ],
+      "is_parametrized": true,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 1,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    @pytest.mark.parametrize(\"full_tz_name\", make_full_tz_list())\n    def test_timezone_formatter(self, full_tz_name):\n        # This test will fail if we use \"now\" as date as soon as we change from/to DST\n        dt = datetime(1986, 2, 14, tzinfo=timezone.utc).replace(\n            tzinfo=ZoneInfo(full_tz_name)\n        )\n        abbreviation = dt.tzname()\n\n        result = self.formatter._format_token(dt, \"ZZZ\")\n        assert result == abbreviation"
+    },
+    {
+      "file": "test_formatter.py",
+      "class": "TestFormatterFormatToken",
+      "name": "test_sub_second",
+      "qualname": "TestFormatterFormatToken.test_sub_second",
+      "lineno": 93,
+      "end_lineno": 108,
+      "loc": 16,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 12,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 12,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_sub_second(self):\n        dt = datetime(2013, 1, 1, 0, 0, 0, 123456)\n        assert self.formatter._format_token(dt, \"SSSSSS\") == \"123456\"\n        assert self.formatter._format_token(dt, \"SSSSS\") == \"12345\"\n        assert self.formatter._format_token(dt, \"SSSS\") == \"1234\"\n        assert self.formatter._format_token(dt, \"SSS\") == \"123\"\n        assert self.formatter._format_token(dt, \"SS\") == \"12\"\n        assert self.formatter._format_token(dt, \"S\") == \"1\"\n\n        dt = datetime(2013, 1, 1, 0, 0, 0, 2000)\n        assert self.formatter._format_token(dt, \"SSSSSS\") == \"002000\"\n        assert self.formatter._format_token(dt, \"SSSSS\") == \"00200\"\n        assert self.formatter._format_token(dt, \"SSSS\") == \"0020\"\n        assert self.formatter._format_token(dt, \"SSS\") == \"002\"\n        assert self.formatter._format_token(dt, \"SS\") == \"00\"\n        assert self.formatter._format_token(dt, \"S\") == \"0\""
+    },
+    {
+      "file": "test_locales.py",
+      "class": "TestModule",
+      "name": "test_get_locale_by_class_name",
+      "qualname": "TestModule.test_get_locale_by_class_name",
+      "lineno": 73,
+      "end_lineno": 87,
+      "loc": 15,
+      "decorators": [],
+      "params": [
+        "mocker"
+      ],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 1,
+      "raises_count": 1,
+      "warns_count": 0,
+      "mock_assert_count": 1,
+      "total_checks": 3,
+      "uses_double": true,
+      "double_ops": [
+        "fixture:mocker",
+        "mocker.Mock",
+        "mocker.patch.object"
+      ],
+      "double_signals": [
+        "return_value",
+        "verificacao_comportamento(Mock/Spy)"
+      ],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_get_locale_by_class_name(self, mocker):\n        mock_locale_cls = mocker.Mock()\n        mock_locale_obj = mock_locale_cls.return_value = mocker.Mock()\n\n        globals_fn = mocker.Mock()\n        globals_fn.return_value = {\"NonExistentLocale\": mock_locale_cls}\n\n        with pytest.raises(ValueError):\n            arrow.locales.get_locale_by_class_name(\"NonExistentLocale\")\n\n        mocker.patch.object(locales, \"globals\", globals_fn)\n        result = arrow.locales.get_locale_by_class_name(\"NonExistentLocale\")\n\n        mock_locale_cls.assert_called_once_with()\n        assert result == mock_locale_obj"
+    },
+    {
+      "file": "test_locales.py",
+      "class": "TestRussianLocale",
+      "name": "test_singles_timeframe",
+      "qualname": "TestRussianLocale.test_singles_timeframe",
+      "lineno": 247,
+      "end_lineno": 260,
+      "loc": 14,
+      "decorators": [
+        "pytest.mark.usefixtures"
+      ],
+      "params": [],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 4,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 4,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_singles_timeframe(self):\n        # Second\n        result = self.locale._format_timeframe(\"second\", 1)\n        assert result == \"секунда\"\n\n        result = self.locale._format_timeframe(\"second\", -1)\n        assert result == \"секунда\"\n\n        # Quarter\n        result = self.locale._format_timeframe(\"quarter\", 1)\n        assert result == \"квартал\"\n\n        result = self.locale._format_timeframe(\"quarter\", -1)\n        assert result == \"квартал\""
+    },
+    {
+      "file": "test_util.py",
+      "class": "TestUtil",
+      "name": "test_normalize_timestamp",
+      "qualname": "TestUtil.test_normalize_timestamp",
+      "lineno": 116,
+      "end_lineno": 126,
+      "loc": 11,
+      "decorators": [],
+      "params": [],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 3,
+      "raises_count": 1,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 4,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_normalize_timestamp(self):\n        timestamp = 1591161115.194556\n        millisecond_timestamp = 1591161115194\n        microsecond_timestamp = 1591161115194556\n\n        assert util.normalize_timestamp(timestamp) == timestamp\n        assert util.normalize_timestamp(millisecond_timestamp) == 1591161115.194\n        assert util.normalize_timestamp(microsecond_timestamp) == 1591161115.194556\n\n        with pytest.raises(ValueError):\n            util.normalize_timestamp(3e17)"
+    },
+    {
+      "file": "test_util.py",
+      "class": "TestUtil",
+      "name": "test_is_timestamp",
+      "qualname": "TestUtil.test_is_timestamp",
+      "lineno": 39,
+      "end_lineno": 57,
+      "loc": 19,
+      "decorators": [],
+      "params": [],
+      "is_parametrized": false,
+      "has_skip": false,
+      "assert_count": 8,
+      "raises_count": 0,
+      "warns_count": 0,
+      "mock_assert_count": 0,
+      "total_checks": 8,
+      "uses_double": false,
+      "double_ops": [],
+      "double_signals": [],
+      "time_calls": [],
+      "ext_libs": [],
+      "source": "    def test_is_timestamp(self):\n        timestamp_float = time.time()\n        timestamp_int = int(timestamp_float)\n\n        assert util.is_timestamp(timestamp_int)\n        assert util.is_timestamp(timestamp_float)\n        assert util.is_timestamp(str(timestamp_int))\n        assert util.is_timestamp(str(timestamp_float))\n\n        assert not util.is_timestamp(True)\n        assert not util.is_timestamp(False)\n\n        class InvalidTimestamp:\n            pass\n\n        assert not util.is_timestamp(InvalidTimestamp())\n\n        full_datetime = \"2019-06-23T13:12:42\"\n        assert not util.is_timestamp(full_datetime)"
+    }
+  ]
+}

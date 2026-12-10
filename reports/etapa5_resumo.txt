@@ -1,0 +1,99 @@
+Etapa 5 — Análise qualitativa dos testes, FIRST e dublês de Meszaros (arrow v1.4.0)
+
+Total de funções/métodos de teste analisados : 669
+Testes com uso de dublês                     : 14
+Testes parametrizados (@parametrize)         : 2
+Testes com pytest.raises / pytest.warns      : 98
+Testes marcados com skip                     : 2
+Testes sem asserção explícita (0 checks)     : 15
+Arquivos auxiliares em tests/:
+  - conftest.py (79 linhas): time_utcnow, time_2013_01_01, time_2013_02_03, time_2013_02_15, time_1975_12_25, arrow_formatter, arrow_factory, lang_locales, lang_locale, dt_parser, dt_parser_regex, tzinfo_parser
+  - utils.py (36 linhas): make_full_tz_list, assert_datetime_equality, assert_timezone_equivalence
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+1. Inventário completo de dublês de teste (para classificação de Meszaros)
+
+Arquivo            Linha Classe.Método                              Mecanismos / Sinais
+-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
+test_api.py            5 TestModule.test_get                        fixture:mocker, mocker.patch | sinais: return_value
+test_api.py           10 TestModule.test_utcnow                     fixture:mocker, mocker.patch | sinais: return_value
+test_api.py           15 TestModule.test_now                        fixture:mocker, mocker.patch | sinais: return_value
+test_arrow.py       2307 TestArrowHumanize.test_untranslated_granularity fixture:mocker, mocker.patch.dict
+test_locales.py       52 TestModule.test_get_locale                 fixture:mocker, mocker.Mock, mocker.patch.dict | sinais: return_value
+test_locales.py       73 TestModule.test_get_locale_by_class_name   fixture:mocker, mocker.Mock, mocker.patch.object | sinais: return_value, verificacao_comportamento(Mock/Spy)
+test_parser.py        24 TestDateTimeParser.test_parse_multiformat  fixture:mocker, mocker.Mock, mocker.patch | sinais: return_value, side_effect
+test_parser.py        46 TestDateTimeParser.test_parse_multiformat_all_fail fixture:mocker, mocker.patch | sinais: side_effect
+test_parser.py        64 TestDateTimeParser.test_parse_multiformat_unself_expected_fail fixture:mocker, mocker.patch | sinais: side_effect
+test_parser.py        90 TestDateTimeParser.test_parser_no_caching  fixture:mocker, mocker.patch | sinais: inspecao:call_count
+test_parser.py        99 TestDateTimeParser.test_parser_1_line_caching fixture:mocker, mocker.call, mocker.patch | sinais: inspecao:call_args_list, inspecao:call_count
+test_parser.py       118 TestDateTimeParser.test_parser_multiple_line_caching fixture:mocker, mocker.call, mocker.patch | sinais: inspecao:call_args_list, inspecao:call_count
+test_parser.py       170 TestDateTimeParserParse.test_parse_list    fixture:mocker, mocker.patch | sinais: return_value
+test_parser.py       181 TestDateTimeParserParse.test_parse_unrecognized_token fixture:mocker, mocker.patch.dict
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+2. Refinamento da Etapa 2 — Casos em test_arrow.py com pytz / simplejson
+
+Total encontrado em test_arrow.py: 1 testes
+  - L  65 TestTestArrowInit.test_init_pytz_timezone        libs=pytz
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+3. Indicadores FIRST (Repeatable, Self-Validating e legibilidade)
+
+Chamadas a now/utcnow/sleep sem dublê no mesmo teste: 37 testes
+  - test_api.py       : 1 testes
+  - test_arrow.py     : 18 testes
+  - test_factory.py   : 13 testes
+  - test_formatter.py : 2 testes
+  - test_parser.py    : 2 testes
+  - test_util.py      : 1 testes
+Testes sem assert/raises/mock_assert direto:
+  - test_arrow.py L108: TestTestArrowFactory.test_now
+  - test_factory.py L21: TestGet.test_no_args
+  - test_factory.py L36: TestGet.test_struct_time
+  - test_factory.py L81: TestGet.test_one_arg_timestamp_with_tzinfo
+  - test_factory.py L109: TestGet.test_one_arg_tzinfo
+  - test_factory.py L129: TestGet.test_kwarg_tzinfo
+  - test_factory.py L171: TestGet.test_one_arg_datetime_tzinfo_kwarg
+  - test_factory.py L180: TestGet.test_one_arg_arrow_tzinfo_kwarg
+  - test_factory.py L199: TestGet.test_one_arg_iso_calendar_tzinfo_kwarg
+  - test_factory.py L206: TestGet.test_one_arg_iso_str
+  - test_factory.py L290: TestGet.test_two_args_str_tzinfo
+  - test_factory.py L377: TestUtcNow.test_utcnow
+  - test_factory.py L386: TestNow.test_no_tz
+  - test_factory.py L389: TestNow.test_tzinfo
+  - test_factory.py L394: TestNow.test_tz_str
+Testes com skip:
+  - test_arrow.py L881: TestArrowShift.test_shift_kiritimati (pytest.mark.skipif)
+  - test_parser.py L249: TestDateTimeParserParse.test_parse_negative_timestamp (pytest.mark.usefixtures, pytest.mark.skipif)
+Top 5 testes mais longos (LOC):
+  - test_arrow.py      L1944 TestArrowHumanize.test_granularity            95 LOC | 59 asserts
+  - test_arrow.py      L2040 TestArrowHumanize.test_multiple_granularity   72 LOC | 14 asserts
+  - test_locales.py    L 592 TestCzechLocale.test_format_timeframe         66 LOC | 50 asserts
+  - test_parser.py     L 570 TestDateTimeParserParse.test_parse_ddd_and_dddd  66 LOC | 24 asserts
+  - test_locales.py    L 279 TestRussianLocale.test_plurals_timeframe      64 LOC | 20 asserts
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+4. Amostra selecionada para leitura qualitativa (17 testes)
+
+ # Arquivo            Linha Classe.Método                              LOC Chk Flags
+-  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -  -
+ 1 test_api.py            5 TestModule.test_get                          4   1 dublê
+ 2 test_api.py           20 TestModule.test_factory                      8   2 relógio
+ 3 test_factory.py      140 TestGet.test_kwarg_tzinfo_string            11   1 raises, relógio
+ 4 test_factory.py       69 TestGet.test_one_arg_expanded_timestamp     11   2 unidade padrão
+ 5 test_arrow.py       2307 TestArrowHumanize.test_untranslated_granularity   9   1 dublê, raises
+ 6 test_arrow.py         65 TestTestArrowInit.test_init_pytz_timezone    9   1 pytz
+ 7 test_arrow.py        195 TestTestArrowFactory.test_fromordinal       16   4 raises, relógio
+ 8 test_arrow.py       2245 TestArrowHumanize.test_years                14   5 unidade padrão
+ 9 test_parser.py        64 TestDateTimeParser.test_parse_multiformat_unself_expected_fail  13   1 dublê, raises
+10 test_parser.py       325 TestDateTimeParserParse.test_parse_tz_name_zzz  17   4 param, raises
+11 test_parser.py      1161 TestDateTimeParserISO.test_parse_iso_normalize_whitespace  14   4 raises
+12 test_formatter.py    129 TestFormatterFormatToken.test_timezone_formatter  10   1 param
+13 test_formatter.py     93 TestFormatterFormatToken.test_sub_second    16  12 unidade padrão
+14 test_locales.py       73 TestModule.test_get_locale_by_class_name    15   3 dublê, raises
+15 test_locales.py      247 TestRussianLocale.test_singles_timeframe    14   4 unidade padrão
+16 test_util.py         116 TestUtil.test_normalize_timestamp           11   4 raises
+17 test_util.py          39 TestUtil.test_is_timestamp                  19   8 unidade padrão
+
+Código completo da amostra e dos dublês salvo em: C:\es3\raio-x-arrow-es3\reports\etapa5_amostra_codigo.txt
+Dados completos em JSON salvos em: C:\es3\raio-x-arrow-es3\reports\etapa5_dados.json

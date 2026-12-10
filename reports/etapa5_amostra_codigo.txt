@@ -1,0 +1,453 @@
+Etapa 5 — Código-fonte real dos testes com dublês e amostra qualitativa
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+Parte A — Todos os testes com dublês (14 testes)
+
+[D1] test_api.py:5 — TestModule.test_get | ops=['fixture:mocker', 'mocker.patch'] | sinais=['return_value']
+    def test_get(self, mocker):
+        mocker.patch("arrow.api._factory.get", return_value="result")
+
+        assert arrow.api.get() == "result"
+
+[D2] test_api.py:10 — TestModule.test_utcnow | ops=['fixture:mocker', 'mocker.patch'] | sinais=['return_value']
+    def test_utcnow(self, mocker):
+        mocker.patch("arrow.api._factory.utcnow", return_value="utcnow")
+
+        assert arrow.api.utcnow() == "utcnow"
+
+[D3] test_api.py:15 — TestModule.test_now | ops=['fixture:mocker', 'mocker.patch'] | sinais=['return_value']
+    def test_now(self, mocker):
+        mocker.patch("arrow.api._factory.now", tz="tz", return_value="now")
+
+        assert arrow.api.now("tz") == "now"
+
+[D4] test_arrow.py:2307 — TestArrowHumanize.test_untranslated_granularity | ops=['fixture:mocker', 'mocker.patch.dict'] | sinais=[]
+    def test_untranslated_granularity(self, mocker):
+        arw = arrow.Arrow.utcnow()
+        later = arw.shift(weeks=1)
+
+        # simulate an untranslated timeframe key
+        mocker.patch.dict("arrow.locales.EnglishLocale.timeframes")
+        del arrow.locales.EnglishLocale.timeframes["week"]
+        with pytest.raises(ValueError):
+            arw.humanize(later, granularity="week")
+
+[D5] test_locales.py:52 — TestModule.test_get_locale | ops=['fixture:mocker', 'mocker.Mock', 'mocker.patch.dict'] | sinais=['return_value']
+    def test_get_locale(self, mocker):
+        mock_locale = mocker.Mock()
+        mock_locale_cls = mocker.Mock()
+        mock_locale_cls.return_value = mock_locale
+
+        with pytest.raises(ValueError):
+            arrow.locales.get_locale("locale-name")
+
+        cls_dict = arrow.locales._locale_map
+        mocker.patch.dict(cls_dict, {"locale-name": mock_locale_cls})
+
+        result = arrow.locales.get_locale("locale_name")
+        assert result == mock_locale
+
+        # Capitalization and hyphenation should still yield the same locale
+        result = arrow.locales.get_locale("locale-name")
+        assert result == mock_locale
+
+        result = arrow.locales.get_locale("locale-NAME")
+        assert result == mock_locale
+
+[D6] test_locales.py:73 — TestModule.test_get_locale_by_class_name | ops=['fixture:mocker', 'mocker.Mock', 'mocker.patch.object'] | sinais=['return_value', 'verificacao_comportamento(Mock/Spy)']
+    def test_get_locale_by_class_name(self, mocker):
+        mock_locale_cls = mocker.Mock()
+        mock_locale_obj = mock_locale_cls.return_value = mocker.Mock()
+
+        globals_fn = mocker.Mock()
+        globals_fn.return_value = {"NonExistentLocale": mock_locale_cls}
+
+        with pytest.raises(ValueError):
+            arrow.locales.get_locale_by_class_name("NonExistentLocale")
+
+        mocker.patch.object(locales, "globals", globals_fn)
+        result = arrow.locales.get_locale_by_class_name("NonExistentLocale")
+
+        mock_locale_cls.assert_called_once_with()
+        assert result == mock_locale_obj
+
+[D7] test_parser.py:24 — TestDateTimeParser.test_parse_multiformat | ops=['fixture:mocker', 'mocker.Mock', 'mocker.patch'] | sinais=['return_value', 'side_effect']
+    def test_parse_multiformat(self, mocker):
+        mocker.patch(
+            "arrow.parser.DateTimeParser.parse",
+            string="str",
+            fmt="fmt_a",
+            side_effect=parser.ParserError,
+        )
+
+        with pytest.raises(parser.ParserError):
+            self.parser._parse_multiformat("str", ["fmt_a"])
+
+        mock_datetime = mocker.Mock()
+        mocker.patch(
+            "arrow.parser.DateTimeParser.parse",
+            string="str",
+            fmt="fmt_b",
+            return_value=mock_datetime,
+        )
+
+        result = self.parser._parse_multiformat("str", ["fmt_a", "fmt_b"])
+        assert result == mock_datetime
+
+[D8] test_parser.py:46 — TestDateTimeParser.test_parse_multiformat_all_fail | ops=['fixture:mocker', 'mocker.patch'] | sinais=['side_effect']
+    def test_parse_multiformat_all_fail(self, mocker):
+        mocker.patch(
+            "arrow.parser.DateTimeParser.parse",
+            string="str",
+            fmt="fmt_a",
+            side_effect=parser.ParserError,
+        )
+
+        mocker.patch(
+            "arrow.parser.DateTimeParser.parse",
+            string="str",
+            fmt="fmt_b",
+            side_effect=parser.ParserError,
+        )
+
+        with pytest.raises(parser.ParserError):
+            self.parser._parse_multiformat("str", ["fmt_a", "fmt_b"])
+
+[D9] test_parser.py:64 — TestDateTimeParser.test_parse_multiformat_unself_expected_fail | ops=['fixture:mocker', 'mocker.patch'] | sinais=['side_effect']
+    def test_parse_multiformat_unself_expected_fail(self, mocker):
+        class UnselfExpectedError(Exception):
+            pass
+
+        mocker.patch(
+            "arrow.parser.DateTimeParser.parse",
+            string="str",
+            fmt="fmt_a",
+            side_effect=UnselfExpectedError,
+        )
+
+        with pytest.raises(UnselfExpectedError):
+            self.parser._parse_multiformat("str", ["fmt_a", "fmt_b"])
+
+[D10] test_parser.py:90 — TestDateTimeParser.test_parser_no_caching | ops=['fixture:mocker', 'mocker.patch'] | sinais=['inspecao:call_count']
+    def test_parser_no_caching(self, mocker):
+        mocked_parser = mocker.patch(
+            "arrow.parser.DateTimeParser._generate_pattern_re", fmt="fmt_a"
+        )
+        self.parser = parser.DateTimeParser(cache_size=0)
+        for _ in range(100):
+            self.parser._generate_pattern_re("fmt_a")
+        assert mocked_parser.call_count == 100
+
+[D11] test_parser.py:99 — TestDateTimeParser.test_parser_1_line_caching | ops=['fixture:mocker', 'mocker.call', 'mocker.patch'] | sinais=['inspecao:call_args_list', 'inspecao:call_count']
+    def test_parser_1_line_caching(self, mocker):
+        mocked_parser = mocker.patch("arrow.parser.DateTimeParser._generate_pattern_re")
+        self.parser = parser.DateTimeParser(cache_size=1)
+
+        for _ in range(100):
+            self.parser._generate_pattern_re(fmt="fmt_a")
+        assert mocked_parser.call_count == 1
+        assert mocked_parser.call_args_list[0] == mocker.call(fmt="fmt_a")
+
+        for _ in range(100):
+            self.parser._generate_pattern_re(fmt="fmt_b")
+        assert mocked_parser.call_count == 2
+        assert mocked_parser.call_args_list[1] == mocker.call(fmt="fmt_b")
+
+        for _ in range(100):
+            self.parser._generate_pattern_re(fmt="fmt_a")
+        assert mocked_parser.call_count == 3
+        assert mocked_parser.call_args_list[2] == mocker.call(fmt="fmt_a")
+
+[D12] test_parser.py:118 — TestDateTimeParser.test_parser_multiple_line_caching | ops=['fixture:mocker', 'mocker.call', 'mocker.patch'] | sinais=['inspecao:call_args_list', 'inspecao:call_count']
+    def test_parser_multiple_line_caching(self, mocker):
+        mocked_parser = mocker.patch("arrow.parser.DateTimeParser._generate_pattern_re")
+        self.parser = parser.DateTimeParser(cache_size=2)
+
+        for _ in range(100):
+            self.parser._generate_pattern_re(fmt="fmt_a")
+        assert mocked_parser.call_count == 1
+        assert mocked_parser.call_args_list[0] == mocker.call(fmt="fmt_a")
+
+        for _ in range(100):
+            self.parser._generate_pattern_re(fmt="fmt_b")
+        assert mocked_parser.call_count == 2
+        assert mocked_parser.call_args_list[1] == mocker.call(fmt="fmt_b")
+
+        # fmt_a and fmt_b are in the cache, so no new calls should be made
+        for _ in range(100):
+            self.parser._generate_pattern_re(fmt="fmt_a")
+        for _ in range(100):
+            self.parser._generate_pattern_re(fmt="fmt_b")
+        assert mocked_parser.call_count == 2
+        assert mocked_parser.call_args_list[0] == mocker.call(fmt="fmt_a")
+        assert mocked_parser.call_args_list[1] == mocker.call(fmt="fmt_b")
+
+[D13] test_parser.py:170 — TestDateTimeParserParse.test_parse_list | ops=['fixture:mocker', 'mocker.patch'] | sinais=['return_value']
+    def test_parse_list(self, mocker):
+        mocker.patch(
+            "arrow.parser.DateTimeParser._parse_multiformat",
+            string="str",
+            formats=["fmt_a", "fmt_b"],
+            return_value="result",
+        )
+
+        result = self.parser.parse("str", ["fmt_a", "fmt_b"])
+        assert result == "result"
+
+[D14] test_parser.py:181 — TestDateTimeParserParse.test_parse_unrecognized_token | ops=['fixture:mocker', 'mocker.patch.dict'] | sinais=[]
+    def test_parse_unrecognized_token(self, mocker):
+        mocker.patch.dict("arrow.parser.DateTimeParser._BASE_INPUT_RE_MAP")
+        del arrow.parser.DateTimeParser._BASE_INPUT_RE_MAP["YYYY"]
+
+        # need to make another local parser to apply patch changes
+        _parser = parser.DateTimeParser()
+        with pytest.raises(parser.ParserError):
+            _parser.parse("2013-01-01", "YYYY-MM-DD")
+
+-     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -     -
+Parte B — Amostra qualitativa (17 testes)
+
+[A1] test_api.py:5 — TestModule.test_get
+    def test_get(self, mocker):
+        mocker.patch("arrow.api._factory.get", return_value="result")
+
+        assert arrow.api.get() == "result"
+
+[A2] test_api.py:20 — TestModule.test_factory
+    def test_factory(self):
+        class MockCustomArrowClass(arrow.Arrow):
+            pass
+
+        result = arrow.api.factory(MockCustomArrowClass)
+
+        assert isinstance(result, arrow.factory.ArrowFactory)
+        assert isinstance(result.utcnow(), MockCustomArrowClass)
+
+[A3] test_factory.py:140 — TestGet.test_kwarg_tzinfo_string
+    def test_kwarg_tzinfo_string(self):
+        self.expected = (
+            datetime.now(timezone.utc)
+            .replace(tzinfo=tz.tzutc())
+            .astimezone(ZoneInfo("US/Pacific"))
+        )
+
+        assert_datetime_equality(self.factory.get(tzinfo="US/Pacific"), self.expected)
+
+        with pytest.raises(ParserError):
+            self.factory.get(tzinfo="US/PacificInvalidTzinfo")
+
+[A4] test_factory.py:69 — TestGet.test_one_arg_expanded_timestamp
+    def test_one_arg_expanded_timestamp(self):
+        millisecond_timestamp = 1591328104308
+        microsecond_timestamp = 1591328104308505
+
+        # Regression test for issue #796
+        assert self.factory.get(millisecond_timestamp) == datetime.fromtimestamp(
+            1591328104.308, timezone.utc
+        ).replace(tzinfo=tz.tzutc())
+        assert self.factory.get(microsecond_timestamp) == datetime.fromtimestamp(
+            1591328104.308505, timezone.utc
+        ).replace(tzinfo=tz.tzutc())
+
+[A5] test_arrow.py:2307 — TestArrowHumanize.test_untranslated_granularity
+    def test_untranslated_granularity(self, mocker):
+        arw = arrow.Arrow.utcnow()
+        later = arw.shift(weeks=1)
+
+        # simulate an untranslated timeframe key
+        mocker.patch.dict("arrow.locales.EnglishLocale.timeframes")
+        del arrow.locales.EnglishLocale.timeframes["week"]
+        with pytest.raises(ValueError):
+            arw.humanize(later, granularity="week")
+
+[A6] test_arrow.py:65 — TestTestArrowInit.test_init_pytz_timezone
+    def test_init_pytz_timezone(self):
+        result = arrow.Arrow(
+            2013, 2, 2, 12, 30, 45, 999999, tzinfo=pytz.timezone("Europe/Paris")
+        )
+        self.expected = datetime(
+            2013, 2, 2, 12, 30, 45, 999999, tzinfo=ZoneInfo("Europe/Paris")
+        )
+        assert result._datetime == self.expected
+        assert_datetime_equality(result._datetime, self.expected, 1)
+
+[A7] test_arrow.py:195 — TestTestArrowFactory.test_fromordinal
+    def test_fromordinal(self):
+        timestamp = 1607066909.937968
+        with pytest.raises(TypeError):
+            arrow.Arrow.fromordinal(timestamp)
+        with pytest.raises(ValueError):
+            arrow.Arrow.fromordinal(int(timestamp))
+
+        ordinal = arrow.Arrow.utcnow().toordinal()
+
+        with pytest.raises(TypeError):
+            arrow.Arrow.fromordinal(str(ordinal))
+
+        result = arrow.Arrow.fromordinal(ordinal)
+        dt = datetime.fromordinal(ordinal)
+
+        assert result.naive == dt
+
+[A8] test_arrow.py:2245 — TestArrowHumanize.test_years
+    def test_years(self):
+        later = self.now.shift(years=2)
+
+        assert self.now.humanize(later) == "2 years ago"
+        assert later.humanize(self.now) == "in 2 years"
+
+        assert self.now.humanize(later, only_distance=True) == "2 years"
+        assert later.humanize(self.now, only_distance=True) == "2 years"
+
+        arw = arrow.Arrow(2014, 7, 2)
+
+        result = arw.humanize(self.datetime)
+
+        assert result == "in a year"
+
+[A9] test_parser.py:64 — TestDateTimeParser.test_parse_multiformat_unself_expected_fail
+    def test_parse_multiformat_unself_expected_fail(self, mocker):
+        class UnselfExpectedError(Exception):
+            pass
+
+        mocker.patch(
+            "arrow.parser.DateTimeParser.parse",
+            string="str",
+            fmt="fmt_a",
+            side_effect=UnselfExpectedError,
+        )
+
+        with pytest.raises(UnselfExpectedError):
+            self.parser._parse_multiformat("str", ["fmt_a", "fmt_b"])
+
+[A10] test_parser.py:325 — TestDateTimeParserParse.test_parse_tz_name_zzz
+    @pytest.mark.parametrize("full_tz_name", make_full_tz_list())
+    def test_parse_tz_name_zzz(self, full_tz_name):
+        self.expected = datetime(2013, 1, 1, tzinfo=ZoneInfo(full_tz_name))
+        assert (
+            self.parser.parse(f"2013-01-01 {full_tz_name}", "YYYY-MM-DD ZZZ")
+            == self.expected
+        )
+
+        # note that offsets are not timezones
+        with pytest.raises(ParserError):
+            self.parser.parse("2013-01-01 12:30:45.9+1000", "YYYY-MM-DDZZZ")
+
+        with pytest.raises(ParserError):
+            self.parser.parse("2013-01-01 12:30:45.9+10:00", "YYYY-MM-DDZZZ")
+
+        with pytest.raises(ParserError):
+            self.parser.parse("2013-01-01 12:30:45.9-10", "YYYY-MM-DDZZZ")
+
+[A11] test_parser.py:1161 — TestDateTimeParserISO.test_parse_iso_normalize_whitespace
+    def test_parse_iso_normalize_whitespace(self):
+        assert self.parser.parse_iso(
+            "2013-036 \t  04:05:06Z", normalize_whitespace=True
+        ) == datetime(2013, 2, 5, 4, 5, 6, tzinfo=tz.tzutc())
+
+        with pytest.raises(ParserError):
+            self.parser.parse_iso("2013-036 \t  04:05:06Z")
+
+        assert self.parser.parse_iso(
+            "\t 2013-05-05T12:30:45.123456 \t \n", normalize_whitespace=True
+        ) == datetime(2013, 5, 5, 12, 30, 45, 123456)
+
+        with pytest.raises(ParserError):
+            self.parser.parse_iso("\t 2013-05-05T12:30:45.123456 \t \n")
+
+[A12] test_formatter.py:129 — TestFormatterFormatToken.test_timezone_formatter
+    @pytest.mark.parametrize("full_tz_name", make_full_tz_list())
+    def test_timezone_formatter(self, full_tz_name):
+        # This test will fail if we use "now" as date as soon as we change from/to DST
+        dt = datetime(1986, 2, 14, tzinfo=timezone.utc).replace(
+            tzinfo=ZoneInfo(full_tz_name)
+        )
+        abbreviation = dt.tzname()
+
+        result = self.formatter._format_token(dt, "ZZZ")
+        assert result == abbreviation
+
+[A13] test_formatter.py:93 — TestFormatterFormatToken.test_sub_second
+    def test_sub_second(self):
+        dt = datetime(2013, 1, 1, 0, 0, 0, 123456)
+        assert self.formatter._format_token(dt, "SSSSSS") == "123456"
+        assert self.formatter._format_token(dt, "SSSSS") == "12345"
+        assert self.formatter._format_token(dt, "SSSS") == "1234"
+        assert self.formatter._format_token(dt, "SSS") == "123"
+        assert self.formatter._format_token(dt, "SS") == "12"
+        assert self.formatter._format_token(dt, "S") == "1"
+
+        dt = datetime(2013, 1, 1, 0, 0, 0, 2000)
+        assert self.formatter._format_token(dt, "SSSSSS") == "002000"
+        assert self.formatter._format_token(dt, "SSSSS") == "00200"
+        assert self.formatter._format_token(dt, "SSSS") == "0020"
+        assert self.formatter._format_token(dt, "SSS") == "002"
+        assert self.formatter._format_token(dt, "SS") == "00"
+        assert self.formatter._format_token(dt, "S") == "0"
+
+[A14] test_locales.py:73 — TestModule.test_get_locale_by_class_name
+    def test_get_locale_by_class_name(self, mocker):
+        mock_locale_cls = mocker.Mock()
+        mock_locale_obj = mock_locale_cls.return_value = mocker.Mock()
+
+        globals_fn = mocker.Mock()
+        globals_fn.return_value = {"NonExistentLocale": mock_locale_cls}
+
+        with pytest.raises(ValueError):
+            arrow.locales.get_locale_by_class_name("NonExistentLocale")
+
+        mocker.patch.object(locales, "globals", globals_fn)
+        result = arrow.locales.get_locale_by_class_name("NonExistentLocale")
+
+        mock_locale_cls.assert_called_once_with()
+        assert result == mock_locale_obj
+
+[A15] test_locales.py:247 — TestRussianLocale.test_singles_timeframe
+    def test_singles_timeframe(self):
+        # Second
+        result = self.locale._format_timeframe("second", 1)
+        assert result == "секунда"
+
+        result = self.locale._format_timeframe("second", -1)
+        assert result == "секунда"
+
+        # Quarter
+        result = self.locale._format_timeframe("quarter", 1)
+        assert result == "квартал"
+
+        result = self.locale._format_timeframe("quarter", -1)
+        assert result == "квартал"
+
+[A16] test_util.py:116 — TestUtil.test_normalize_timestamp
+    def test_normalize_timestamp(self):
+        timestamp = 1591161115.194556
+        millisecond_timestamp = 1591161115194
+        microsecond_timestamp = 1591161115194556
+
+        assert util.normalize_timestamp(timestamp) == timestamp
+        assert util.normalize_timestamp(millisecond_timestamp) == 1591161115.194
+        assert util.normalize_timestamp(microsecond_timestamp) == 1591161115.194556
+
+        with pytest.raises(ValueError):
+            util.normalize_timestamp(3e17)
+
+[A17] test_util.py:39 — TestUtil.test_is_timestamp
+    def test_is_timestamp(self):
+        timestamp_float = time.time()
+        timestamp_int = int(timestamp_float)
+
+        assert util.is_timestamp(timestamp_int)
+        assert util.is_timestamp(timestamp_float)
+        assert util.is_timestamp(str(timestamp_int))
+        assert util.is_timestamp(str(timestamp_float))
+
+        assert not util.is_timestamp(True)
+        assert not util.is_timestamp(False)
+
+        class InvalidTimestamp:
+            pass
+
+        assert not util.is_timestamp(InvalidTimestamp())
+
+        full_datetime = "2019-06-23T13:12:42"
+        assert not util.is_timestamp(full_datetime)
